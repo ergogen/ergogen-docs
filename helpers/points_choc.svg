@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="343" viewBox="0 0 600 343">
+  <!--
+    Choc spacing example (docs/points.md, Zones > Examples), exported to docs/assets/points_choc.png.
+    Traced from Ergogen v4.3.0 output (points/points.yaml) for the config on the page:
+      points.key: { spread: cx, padding: cy, width: cx - 1, height: cy - 1 }
+      points.zones.matrix: { columns: { pinky, ring, middle }, rows: { bottom, home } }
+    Ergogen mm to SVG px: px = 88.4 + 6.0*x, py = 193.0 - 6.0*y (SVG Y points down).
+    Line weights, colors and markers follow helpers/zone_layout.svg.
+  -->
+  <rect id="background" x="0" y="0" width="600" height="343" fill="#ffffff"/>
+  <g id="mx-grid-19mm" fill="none" stroke="#cccccc" stroke-width="2" stroke-linecap="square">
+    <path d="M 31.4 250.0 V 22.0 M 145.4 250.0 V 22.0 M 259.4 250.0 V 22.0 M 373.4 250.0 V 22.0 M 31.4 250.0 H 373.4 M 31.4 136.0 H 373.4 M 31.4 22.0 H 373.4"/>
+  </g>
+  <g id="keycaps" fill="none" stroke="#000000" stroke-width="2.9" stroke-linejoin="miter">
+    <rect id="matrix_pinky_bottom" x="37.4" y="145.0" width="102.0" height="96.0"/>
+    <rect id="matrix_pinky_home" x="37.4" y="43.0" width="102.0" height="96.0"/>
+    <rect id="matrix_ring_bottom" x="145.4" y="145.0" width="102.0" height="96.0"/>
+    <rect id="matrix_ring_home" x="145.4" y="43.0" width="102.0" height="96.0"/>
+    <rect id="matrix_middle_bottom" x="253.4" y="145.0" width="102.0" height="96.0"/>
+    <rect id="matrix_middle_home" x="253.4" y="43.0" width="102.0" height="96.0"/>
+  </g>
+  <g id="guides" fill="none" stroke="#808080" stroke-width="3.28" stroke-dasharray="6.57 3.28">
+    <path id="cx-extension" d="M 88.4 193.0 V 280.0 M 196.4 193.0 V 280.0"/>
+    <path id="cy-extension" d="M 304.4 193.0 H 403.4 M 304.4 91.0 H 403.4"/>
+  </g>
+  <g id="guides-spread-padding" fill="none" stroke="#808080" stroke-width="3.28" stroke-dasharray="6.57 3.28">
+    <path id="cx-guide" d="M 88.4 271.0 H 196.4"/>
+    <path id="cy-guide" d="M 394.4 193.0 V 91.0"/>
+  </g>
+  <g id="label-arrows" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path id="cx-label-arrow" d="M 292.0 306.0 C 240.0 312.0 165.0 306.0 148.0 280.0 M 148.3 294.0 L 148.0 280.0 L 160.7 285.9"/>
+    <path id="cy-label-arrow" d="M 440.0 82.0 C 422.0 84.0 414.0 124.0 404.0 140.0 M 416.6 133.9 L 404.0 140.0 L 404.0 126.0"/>
+  </g>
+  <g id="points" fill="none" stroke="#000000">
+    <g id="matrix_pinky_bottom-marker" transform="translate(88.4 193.0)">
+      <circle r="14.0" stroke-width="4.36"/>
+      <path d="M 0 -5.6 V -22.2" stroke-width="6.1" stroke-linecap="butt"/>
+    </g>
+    <g id="matrix_pinky_home-marker" transform="translate(88.4 91.0)">
+      <circle r="14.0" stroke-width="4.36"/>
+      <path d="M 0 -5.6 V -22.2" stroke-width="6.1" stroke-linecap="butt"/>
+    </g>
+    <g id="matrix_ring_bottom-marker" transform="translate(196.4 193.0)">
+      <circle r="14.0" stroke-width="4.36"/>
+      <path d="M 0 -5.6 V -22.2" stroke-width="6.1" stroke-linecap="butt"/>
+    </g>
+    <g id="matrix_ring_home-marker" transform="translate(196.4 91.0)">
+      <circle r="14.0" stroke-width="4.36"/>
+      <path d="M 0 -5.6 V -22.2" stroke-width="6.1" stroke-linecap="butt"/>
+    </g>
+    <g id="matrix_middle_bottom-marker" transform="translate(304.4 193.0)">
+      <circle r="14.0" stroke-width="4.36"/>
+      <path d="M 0 -5.6 V -22.2" stroke-width="6.1" stroke-linecap="butt"/>
+    </g>
+    <g id="matrix_middle_home-marker" transform="translate(304.4 91.0)">
+      <circle r="14.0" stroke-width="4.36"/>
+      <path d="M 0 -5.6 V -22.2" stroke-width="6.1" stroke-linecap="butt"/>
+    </g>
+  </g>
+  <g id="labels" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#000000">
+    <text id="cx-label" x="302" y="318">cx = 18</text>
+    <text id="cy-label" x="448" y="95">cy = 17</text>
+  </g>
+</svg>

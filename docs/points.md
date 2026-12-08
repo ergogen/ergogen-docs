@@ -23,7 +23,7 @@ Throughout this doc, we'll often reference points in the form `[x, y, r°]`.
 </div>
 
 Points are an important part of keyboard creation as they can later be used to position shapes (to form board outlines) and PCB footprints &ndash; optionally by using filters to use only a subset.
-But thing would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
+But things would get pretty tedious if we had to lay out each point manually, and downright horrific if any kind of trigonometry came into play!
 So Ergogen tries to do as much of the heavy lifting as it can while providing more comfortable declaration alternatives.
 
 <br />
@@ -76,7 +76,7 @@ Anchors can be parsed from the following data types:
 
 ### Attributes
 
-In a full, object anchor declaration, the following fields can be used:
+When we declare an anchor as an object, we can use the following fields:
 
 - **`ref`** is the starting point from where the anchor will perform its additional modifications.
   This field is parsed as an anchor itself, recursively.
@@ -84,16 +84,18 @@ In a full, object anchor declaration, the following fields can be used:
 
 - **`aggregate`** is an alternative to `ref` when the combination of several locations is required as the starting point for further adjustment.
   They're mutually exclusive, so we can use either `ref` or `aggregate` in any given anchor.
-  The aggregate field is always an object, containing:
+  The `aggregate` field is always an object, containing:
 
   - a `parts` array containing the sub-anchors we want to aggregate, and 
   - a `method` string to indicate *how* we want to aggregate them.
 
-  The only method implemented so far is `average`, which is the default anyway, so the `method` can be omitted for now.
+  Two methods are available:
 
-  :::note
-  Averaging applies to both the `x`/`y` coordinates *and* the `r` rotation.
-  :::
+  - **`average`** is the default, so the `method` can be omitted.
+    It averages the parts' `x`/`y` coordinates *and* their `r` rotation.
+  - **`intersect`** takes exactly two parts and draws a line through each, along the direction it's facing.
+    The result is where the two lines cross, always facing up (0°).
+    Each line only reaches 1000 mm either way from its part, so the two lines have to cross within that range.
 
 - **`orient`** is a kind of pre-rotation, meaning it happens before any shifting is done.
   The value can be:
@@ -101,7 +103,9 @@ In a full, object anchor declaration, the following fields can be used:
   - a ***number***, in which case that number is simply added to the current rotation of the in-progress point calculation; or
   - a ***sub-anchor***, in which case the point "turns towards" the point we reference (meaning its rotations will be exactly set to hit that point if a line was projected from it).
 
-  <br/>
+  A sub-anchor without its own `ref` starts from the same point as the anchor it belongs to, before that anchor's own `ref` or `aggregate` takes effect.
+  In a multi-anchor, that's the result of the previous step, not `[0, 0]`.
+  To turn towards a fixed spot, use an existing point's name or give the sub-anchor its own `ref`.
 
   :::note
   Orienting only affects the `r` value of the point we're calculating.
@@ -110,7 +114,7 @@ In a full, object anchor declaration, the following fields can be used:
 - **`shift`** is for shifting (or, more formally, translating) the point on the XY plane.
   The value can be:
 
-  - a ***array of exactly two numbers***, specifying the `x` and `y` shift, respectively, or
+  - an ***array of exactly two numbers***, specifying the `x` and `y` shift, respectively, or
   - a single ***number***, which would get parsed as `[number, number]`.
 
   <br/>
@@ -133,7 +137,7 @@ In a full, object anchor declaration, the following fields can be used:
   <br/>
 
   :::tip
-  Let's say you have a point rotated 45° and want to shift is "visually right". You could either reset its rotation via `orient`, then shift, then reset the rotation with `rotate`; or, you could do the shift and then declare that this whole anchor only `affect`s `"x"`. The *amount* of shifting wouldn't be the same, but the important thing is that you could constrain the movement to the X axis this way.
+  Let's say you have a point rotated 45° and want to shift it "visually right". You could either reset its rotation via `orient`, then shift, then reset the rotation with `rotate`; or, you could do the shift and then declare that this whole anchor only `affect`s `"x"`. The *amount* of shifting wouldn't be the same, but the important thing is that you could constrain the movement to the X axis this way.
 
   Or let's say you want to copy the rotation of another, already existing point into your current anchor calculation. You can do so using a multi-anchor (see above), `ref`erencing the existing point in the second part, and then declare `affect: "r"` to prevent it from overwriting anything else, thereby setting just the rotation.
   :::
@@ -149,12 +153,12 @@ In a full, object anchor declaration, the following fields can be used:
 
 ### Examples
 
-<details><summary>Basic</summary>
-<p>
+<details>
+<summary>Basic</summary>
 
 To get the gist of what's happening, take a look at the following anchor config and its visualization.
-It first orients itself 45°, then it shift "one to the right", but since its orientation is now 45°, "right" means "up and to the right" along the diagonal line.
-Once it gets there (at [&radic;2/2, &radic;2/2], on the unit circle), it finally rotates another 135°, which (when added to its existing rotation) results is 180°, so it's looking "down".
+It first orients itself 45°, then it shifts "one to the right", but since its orientation is now 45°, "right" means "up and to the right" along the diagonal line.
+Once it gets there (at [&radic;2/2, &radic;2/2], on the unit circle), it finally rotates another 135°, which (when added to its existing rotation) results in 180°, so it's looking "down".
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -170,17 +174,16 @@ anchor:
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Basic anchor example](./assets/anchor_basic.png)
+![Basic anchor example in four panels: the point turns 45°, moves one unit to its right, which lands it on the unit circle, then turns to face down](./assets/anchor_basic.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Follow-the-dots</summary>
-<p>
+<details>
+<summary>Follow-the-dots</summary>
 
 We can now turn towards multi-anchors, which are just regular anchors in an array.
 Arrays in YAML are denoted by using the dash (`-`) notation and an extra level of indent.
@@ -190,6 +193,7 @@ Only now, the result of the basic example won't be the end, only the starting po
 Shifting with a positive `x` coordinate usually means "visually right", but remember that our starting point (resulting from the first sub-anchor) faces down, so positive `x` values here mean "visually left".
 
 On top of this, we demonstrate how `rotate` (or `orient`) works when given a sub-anchor instead of a number, turning towards the center, automatically calculating the degrees of rotation it requires.
+Here, `center` is an existing point at `[0, 0]`, which we can define with a single-key zone at `points.zones.center`.
 Hopefully this demonstrates how easy it is to get to very non-obvious coordinates using nice "round" numbers only &ndash; no &pi; in sight!
 For the record, the final result is a point at `[-0.293, 0.707, -157.5°]`.
 
@@ -202,28 +206,27 @@ anchor:
     shift: [1, 0]
     rotate: 135
   - shift: [1, 0]
-    rotate.shift: [0, 0]
+    rotate: center
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-![Follow-the-dots anchor example](./assets/anchor_follow.png)
+![Follow-the-dots anchor example in six panels: the four basic steps, then the point moves one unit to its right, which is now visually left, and turns towards the green center point at the origin](./assets/anchor_follow.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Averaging</summary>
-<p>
+<details>
+<summary>Averaging</summary>
 
 Here we can see how to aggregate two existing points.
 `left` is at `[-1, 0, -90°]`, marked green, while `right` is at `[1, 0, 90°]`, marked blue.
-Aggregating without a `method` defaults to `average`, so what we get as our aggregated point is the good 'ol `[0, 0, 0°]` that we would have started with anyway.
+Aggregating without a `method` defaults to `average`, so what we get as our aggregated point is the good ol' `[0, 0, 0°]` that we would have started with anyway.
 Note that the rotation also got averaged, not just the `x`/`y` coordinates.
 
 From here on out, it's the same as if we `ref`erenced a single existing starting point, or left it empty for the default `[0, 0, 0°]`.
@@ -237,7 +240,7 @@ anchor:
   aggregate.parts:
     - left
     - right
-  shift: [1, 0]
+  shift: [0, 1]
   rotate: 180
 ```
 
@@ -251,19 +254,59 @@ anchor:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Affecting</summary>
-<p>
+<details>
+<summary>Intersecting</summary>
 
-Let's say we have an existing point at `[-1, 0, 45°]`, fittingly named `existing`, and we want a new point "facing the other way".
+Averaging lands us between the parts, but sometimes we want the spot two parts are *pointing at* instead, like where the center lines of two splayed columns would meet.
+That's what `method: intersect` is for.
+This time, the parts are sub-anchors rather than existing points.
+The green part ends up at `[-10, 0, -45°]` and the blue one at `[10, 0, 45°]`.
+Both face up and inwards.
+The lines through those parts cross at `[0, 10, 0°]`, which becomes our starting point.
+
+From that starting point, we `shift` another 10 mm up and `rotate` 180° to land at `[0, 20, 180°]`.
+
+<Tabs>
+<TabItem value="config" label="Config" default>
+
+```yaml
+anchor:
+  aggregate:
+    method: intersect
+    parts:
+      - shift: [-10, 0]
+        rotate: -45
+      - shift: [10, 0]
+        rotate: 45
+  shift: [0, 10]
+  rotate: 180
+```
+
+</TabItem>
+<TabItem value="visualization" label="Visualization">
+<div style={{textAlign: 'center'}}>
+
+![Anchor intersect example: lines through two angled parts cross at the result, which is then shifted up and turned around](./assets/anchor_intersect.png)
+
+</div>
+</TabItem>
+</Tabs>
+
+</details>
+
+<details>
+<summary>Affecting</summary>
+
+Let's say we have an existing point at `[-1, 0, -45°]`, fittingly named `existing`, and we want a new point "facing the other way".
 It would be easy to add 180° to its rotation, if we knew it &ndash; but as we saw in previous examples, some coordinate values are not exactly round numbers and using them would be easier through calculation.
 Fortunately, we don't have to recalculate it, either.
 We can just `ref`erence the existing point, and then pick-and-choose what we want to reuse from it using `affect`.
 
-So we get a multi-anchor going by first shifting our point to where we want it to be on the x/y plane, then adding a second part that `ref`s the existing point and make some further adjustments.
+So we get a multi-anchor going by first shifting our point to where we want it to be on the x/y plane, then adding a second part that `ref`s the existing point and makes some further adjustments.
 Normally, specifying a `ref` would overwrite all progress we've made so far, but `affect` to the rescue.
+Only the rotation carries over, so we end up at `[0, 1, 135°]`, facing the opposite way from `existing`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -286,21 +329,23 @@ anchor:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Resisting</summary>
-<p>
+<details>
+<summary>Resisting</summary>
 
 Let's take the same starting point we have in the Averaging example, only now the existing points are not separate, but mirror images of each other, named `left` at `[-1,0,-90°]` (green) and `mirror_left` at `[1,0,90°]` (blue).
 Read more on [mirroring](#mirroring) later.
 
 So, if we do an ordinary right shift and some counter-clockwise (positive) rotation on a "normal" point, we get the normal result.
-Remember, though, that since `left` is facing towards the middle, a "rightward" shift from its perspective is going to be moving "visually down" (see 1).
+Since `left` faces the middle, a shift to its right moves it down in the diagram (see panel 1 in the Visualization tab).
+This first point ends at `[-1, -1]` and faces `-45°`.
 
 Now the interesting part: when we do the same "rightward" shift + positive rotation on a mirrored point, what actually happens is a seemingly leftward shift and a negative rotation, to keep the mirror image in sync with its source (see 2).
+So the mirrored point ends at `[1, -1]` and faces `45°`.
 
 If we don't want this, we can specify the same with an additional `resist: true` and now the mirrored point will also do a rightward shift (from its perspective!) and counter-clockwise rotation (see 3).
+This time, it ends at `[1, 1]` and faces `135°`.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
@@ -314,13 +359,13 @@ anchor_1:
 
 # 2, default mirrored case
 anchor_2:
-  ref: left_mirror
+  ref: mirror_left
   shift: [1, 0]
   rotate: 45
 
 # 3, mirrored case with resistance
 anchor_3:
-  ref: left_mirror
+  ref: mirror_left
   shift: [1, 0]
   rotate: 45
   resist: true
@@ -336,7 +381,6 @@ anchor_3:
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 <br />
@@ -446,9 +490,9 @@ You can still declare zone-wide bottom/home/top rows to apply to the ring/middle
 :::
 
 When multiple levels define the same attribute and there is a "collision", simple values (like booleans, numbers, or strings) replace the old ones, while composites (arrays or objects) apply this same extension mechanism recursively, element-wise.
-So when `key = 1` is extended by `key = 2`, the result is `key = 2`.
-But if `key = {a: 1}` is extended by `key = {b: 2}`, the result is `key = {a: 1, b: 2}`.
-Lastly, if `key = {a: 1}` is extended by `key = {a: $unset, b: 2}`, the result is `key = {b: 2}`.
+So when `custom = 1` is extended by `custom = 2`, the result is `custom = 2`.
+But if `custom = {a: 1}` is extended by `custom = {b: 2}`, the result is `custom = {a: 1, b: 2}`.
+Lastly, if `custom = {a: 1}` is extended by `custom = {a: $unset, b: 2}`, the result is `custom = {b: 2}`.
 
 
 
@@ -456,7 +500,7 @@ Lastly, if `key = {a: 1}` is extended by `key = {a: $unset, b: 2}`, the result i
 
 ### Keys
 
-Keys can contain any metadata as attributes (which may become useful later down the line), but only a handful has meaning when laying out positions.
+Keys can carry extra metadata, but only a handful of attributes affect how Ergogen lays them out.
 These are the following:
 
 - **`stagger`**:
@@ -464,7 +508,7 @@ These are the following:
   Its default value is `0` (also overrideable with the `$default_stagger` internal variable).
 
 - **`spread`**:
-  Once a column has been laid out, `spread` (the horizontal space between this column and the next) is applied before the layout of the next column begins.
+  Once a column has been laid out, the next column's `spread` (the horizontal space between the two) is applied before its layout begins.
   Its default value is `u` (also overrideable with the `$default_spread` internal variable).
 
 - **`splay`**:
@@ -478,7 +522,7 @@ These are the following:
 - **`orient`** / **`shift`** / **`rotate`**:
   The names might be familiar from the anchor section.
   And indeed, they do behave very similarly &ndash; only they are interpreted **cumulatively** within a column.
-  The current key `orients` (default = `0`), `shifts` (default = `[0, 0]`), and rotates (default = `0`), and in doing so, not only positions itself, but provides the starting point for the *next* row within the column (to which the above `padding` can be applied).
+  The current key `orient`s (default = `0`), `shift`s (default = `[0, 0]`), and `rotate`s (default = `0`), and in doing so, not only positions itself, but provides the starting point for the *next* row within the column (to which the above `padding` can be applied).
 
 - **`adjust`**:
   This field is also used to adjust individual points &ndash; but, as opposed to the above trio, it's parsed as an actual anchor, and it applies **independently**, affecting only the current key and not the cumulative column layout.
@@ -490,9 +534,15 @@ These are the following:
   The default is no bind (represented by `-1`, to differentiate from `0` length reaches).
 
 - **`autobind`**:
-  Enables automatically assigned binding in relevant direction to combine traditional keywells.
+  Enables automatically assigned binding in the relevant directions to combine traditional keywells.
   For a more in-depth explanation, check the [outlines section](./outlines.md).
   Its default value is `10` (also overrideable with the `$default_autobind` internal variable).
+
+- **`tags`**:
+  Labels a group of keys (say, the thumb cluster) so that one [filter](./outlines.md#filtering) can select them all.
+  The value can be an ***array of strings*** or an ***object*** whose keys count as the tags.
+  Objects merge by key across [inheritance](#inheritance) levels, so a more specific level can add a tag with a value such as `true` or remove an inherited one with `$unset` (see [Filtering](./outlines.md#filtering)).
+  Keys start with no tags, and tags never change a key's position.
 
 - **`skip`**:
   This field signals that the current point is just a "helper" and should not be included in the output.
@@ -505,6 +555,8 @@ These are the following:
 
 - **`mirror`**:
   Provides a way to override any key-level attributes for mirrored keys (see [Mirroring](#mirroring)).
+  Ergogen applies the override after placing the mirrored copy, so layout attributes like `shift` or `splay` don't move it.
+  You can still set custom fields or change `width` and `height` this way.
   Empty by default.
 
 - **`colrow`**:
@@ -517,24 +569,48 @@ These are the following:
 
   :::note
   Single key zones are common helpers for defining and naming interesting points on the board.
-  To spare you from having to reference these as `zonename_default_default` (each `default` being the default column or row name, respectively, when nothing is specified), `default` suffices are always trimmed.
+  To spare you from having to reference these as `zonename_default_default` (each `default` being the default column or row name, respectively, when nothing is specified), `default` suffixes are always trimmed.
   So for single key zones, the name of the key is equivalent to the name of the zone.
   :::
 
 - **`width`** / **`height`**:
   Helper values to signify the keycap width/height intended for the current position(s).
+  Their default value is `u - 1` (also overrideable with the `$default_width` and `$default_height` internal variables).
 
   :::caution
-  These values only apply to the **demo** representation of the calculated key positions.
-  For actual outlines to be cut (or used as a basis for cases), see the [outlines section](./outlines.md).
+  Ergogen uses `width` and `height` to draw the keycaps in the **demo**.
+  By default, the [`hull`](./outlines.md#shapes) shape also wraps each covered key's `width` by `height` rectangle.
   :::
 
-Other than these, any extra field can be specified, containing any value.
-These can become useful later when we want to pass key-specific information to PCB footprints (for example, which nets the current key should belong to).
+You can add custom key-level attributes too, for example to pass key-specific information to PCB footprints (like which nets the current key should belong to).
+They can hold any value, but seven names are reserved.
+Ergogen uses `key`, `zones`, `columns`, and `rows` to structure the higher levels of `points`.
+It fills in `zone`, `col`, and `row` as metadata for every point.
+Ergogen stops with an error if you use any of those seven names at levels 2 to 6 in the [inheritance](#inheritance) list.
+
+The easiest one to trip over is `key` inside a row (see the caution under [inheritance](#inheritance)).
+For example, the following zone puts `width` one level too deep:
+
+```yaml
+points.zones.matrix:
+  columns.pinky:
+  rows.home.key.width: 2u
+```
+
+Ergogen stops with an error here, since `rows.home` is already key-level config.
+With `width` one level up, the home key is `2u` wide:
+
+```yaml
+points.zones.matrix:
+  columns.pinky:
+  rows.home.width: 2u
+```
 
 Basic **templating** is supported to make reusing existing key-level attributes easier.
-Anything within double curly braces (`{{` and `}}`) inside a string is interpreted as a reference to, and is replaced by the key-level attribute of the same name.
+In a string attribute, wrap a key-level attribute's path in double curly braces (`{{` and `}}`), using dots to reach nested fields.
+Ergogen replaces the braces and everything inside them with that field's value.
 This is how `{{col.name}}_{{row}}` automatically expands to something like `pinky_home` in the case of `colrow`, or how `{{zone.name}}_{{colrow}}` expands to something like `keywell_pinky_home` in the case of `name`.
+A path that doesn't exist becomes empty text instead of stopping Ergogen, so a typo like `'{{col.nmae}}_{{row}}'` gives `_home`.
 
 For example, a simple one point config (**1**) creates the following internal representation with all key-level attributes filled out (**2**) &ndash; and of course, specifying custom key-level attributes in a config (**3**) reflects in the metadata as well (**4**):
 
@@ -571,6 +647,13 @@ points.zones.matrix:
     "colrow": "default_default",
     "name": "matrix",
     "zone": {
+      "columns": {
+        "default": {
+          "rows": {},
+          "key": {},
+          "name": "default"
+        }
+      },
       "name": "matrix"
     },
     "col": {
@@ -629,6 +712,13 @@ points.zones.matrix.key:
         "answer": 42
       },
       // highlight-end
+      "columns": {
+        "default": {
+          "rows": {},
+          "key": {},
+          "name": "default"
+        }
+      },
       "name": "matrix"
     },
     "col": {
@@ -637,13 +727,15 @@ points.zones.matrix.key:
       "name": "default"
     },
     "row": "default",
-    "bind": [0, 0, 0, 0],
+    "bind": [0, 0, 0, 0]
   }
 }
 ```
 
 </TabItem>
 </Tabs>
+
+To see the point metadata for your own config, use the `ergogen` command with `-d` (debug mode) and open `points/points.yaml` in the output folder.
 
 
 ### Layout
@@ -706,7 +798,7 @@ Note that this is where key-level `orient`/`shift`/`rotate` would take effect, i
 
 </div>
 
-**Step 3**: When a row anchor is finalized, a key is laid out there &ndash; shown here by 18mm by 18mm squares, representing regular keycaps.
+**Step 3**: When a row anchor is finalized, a key is laid out there &ndash; shown here by 18 mm by 18 mm squares, representing regular keycaps.
 It's worth emphasizing that the keys we're generating here are always defined as the *middle points* of these visualization squares.
 They're *not* the squares themselves, as we don't always necessarily want to put rectangles at these locations.
 
@@ -798,33 +890,108 @@ We create the new column anchor by `spread`ing/`stagger`ing/`splay`ing the old o
 </TabItem>
 </Tabs>
 
-<hr/>
-
-
-
-Once we have an existing zone (`matrix`), we can anchor further zones to it &ndash; like, say, a thumbfan.
+Now that we have the `matrix`, we can anchor further zones to its keys, like a thumb fan:
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones:
+  matrix:
+    # we skew left a bit by default
+    anchor.rotate: 5
+    columns:
+      pinky:
+      ring.key:
+        # inter-column splay resets subsequent columns to "upright"
+        splay: -5
+        stagger: 12
+        # hinge at the bottom left corner of the key
+        origin: [-u/2, -u/2]
+      middle.key.stagger: 5
+      index.key.stagger: -6
+      inner.key.stagger: -2
+    rows:
+      bottom:
+      home:
+      top:
+  # highlight-start
+  thumbfan:
+    anchor:
+      ref: matrix_inner_bottom
+      shift: [-7, -19]
+    columns:
+      near:
+      home.key:
+        spread: 21.25
+        splay: -28
+        origin: [-11.75, -9]
+      far.key:
+        spread: 21.25
+        splay: -28
+        origin: [-9.5, -9]
+  # highlight-end
 ```
 
 </TabItem>
 <TabItem value="1" label="1">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![Thumbfan - step 1](./assets/thumbfan_1.png) -->
+![Zone anchor shifted down and left from the inner matrix key](./assets/thumbfan_1.png)
 
 </div>
 
-**Step 1**: 
+**Step 1**: Ergogen lays out zones in the order we declare them, so by the time it gets to `thumbfan`, every `matrix` key is already a point we can reference.
+We set the `anchor`'s `ref` to `matrix_inner_bottom`, the key marked in green.
+With `shift: [-7, -19]`, the thumb fan starts below and slightly left of that key.
+Just like with the `matrix`, this blue point is our running column anchor.
+
+</TabItem>
+<TabItem value="2" label="2">
+<div style={{textAlign: 'center'}}>
+
+![First thumb key at the row anchor](./assets/thumbfan_2.png)
+
+</div>
+
+**Step 2**: We didn't declare any rows for this zone, so each column holds a single key, in the implicit `default` row.
+As with the first `matrix` column, the column anchor stays put.
+The row anchor (red) copies it, so the `near` key lands exactly on the anchor.
+With the `default` row name trimmed, that key is `thumbfan_near`.
+
+</TabItem>
+<TabItem value="3" label="3">
+<div style={{textAlign: 'center'}}>
+
+![Home thumb key spread and pivoted clockwise](./assets/thumbfan_3.png)
+
+</div>
+
+**Step 3**: For the `home` column, we `spread` by 21.25 mm instead of the default 19 mm, to leave room for a 1.25u thumb key there.
+Half of that key's extra 0.25u would stick out on each side, so `far` needs the same `spread`.
+The `spread` takes the column anchor to the place shown in gray.
+Then `splay: -28` turns the column 28° clockwise around its `origin`.
+We set `origin` to `[-11.75, -9]` from the column anchor.
+The green circle marks the pivot, just past the bottom right corner of `near` and level with both keys' bottom edges.
+Hinging there keeps `home` clear of `near` as it swings down.
+
+</TabItem>
+<TabItem value="4" label="4">
+<div style={{textAlign: 'center'}}>
+
+![Far thumb key with cumulative clockwise splay](./assets/thumbfan_4.png)
+
+</div>
+
+**Step 4**: The `far` column repeats the recipe, starting from the `home` column anchor, which is still turned 28° clockwise.
+So the 21.25 mm `spread` follows that tilt.
+We measure `origin` in the same tilted frame.
+With `[-9.5, -9]`, the hinge sits between `home` and `far`, level with their bottom edges and just left of `far`'s bottom left corner.
+Another `splay: -28` turns the column a further 28° clockwise.
 
 </TabItem>
 </Tabs>
 
-<hr/>
 
 
 
@@ -832,79 +999,129 @@ Once we have an existing zone (`matrix`), we can anchor further zones to it &nda
 
 ### Examples
 
-<details><summary>Choc spacing</summary>
-<p>
+<details>
+<summary>Choc spacing</summary>
 
-arst neio
+Choc keycaps are smaller than MX ones, so Choc boards often use a tighter grid.
+The predefined `cx` and `cy` units give us 18 mm between columns and 17 mm between rows.
+We set `spread`, `padding`, `width`, and `height` once in the global `points.key`, so every key on the board [inherits](#inheritance) the tighter spacing.
+The demo keycaps shrink to 17 by 16 mm, keeping the usual 1 mm gap.
+The Visualization tab shows the MX grid faintly behind the keycaps.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  key:
+    spread: cx
+    padding: cy
+    width: cx - 1
+    height: cy - 1
+  zones.matrix:
+    columns:
+      pinky:
+      ring:
+      middle:
+    rows:
+      bottom:
+      home:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Six 17 by 16 mm keycaps with columns 18 mm apart and rows 17 mm apart, over a faint 19 mm MX grid](./assets/points_choc.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Row overrides</summary>
-<p>
+<details>
+<summary>Row overrides</summary>
 
-arst neio
+Rows hold the last two levels of [inheritance](#inheritance), so they're where we tweak a whole row or a single key.
+In this plain three-column zone, `rows.home` sets `padding: u + 3` (row-wide, level 5), so every `top` key sits 22 mm above its `home` key instead of the usual 19 mm.
+Meanwhile, `pinky.rows.home` sets `width: 1.5u - 1` (key-specific, level 6), so only `matrix_pinky_home` gets the keycap of a 1.5u key, like the outer keys on an ErgoDox.
+Ergogen grows a key evenly around its point, so we also `shift` it a quarter unit outward.
+Its inner edge then lines up with the key below, clear of `matrix_ring_home`.
+And `pinky.rows.top: $unset` drops the pinky's `top` key, so the zone has eight keys instead of nine.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.matrix:
+  columns:
+    pinky.rows:
+      home:
+        width: 1.5u - 1
+        shift: [-0.25u, 0]
+      top: $unset
+    ring:
+    middle:
+  rows:
+    bottom:
+    home.padding: u + 3
+    top:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Row overrides example, with a taller gap between the home and top rows, a wider pinky home key shifted outward, and no pinky top key](./assets/points_rows.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Column arcs</summary>
-<p>
+<details>
+<summary>Column arcs</summary>
 
-arst neio
+To bend a column into an arc, we give every key `orient: -6`.
+Key-level [`orient`](#keys) adds up within a column, so every key turns 6° further than the one below it.
+Then `padding` carries us up along that new heading.
+A negative angle turns clockwise, so the column curves to the right as it climbs.
+
+Each column starts over from the upright column anchor, so `right` repeats the same arc.
+Turned keys reach further out at their corners, so we add 1 mm to both `padding` and `spread` to keep the usual 1 mm gap between keycaps.
+
+`splay` turns a whole column at once instead, so all its keys share one angle and the column stays straight.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points.zones.arc:
+  key:
+    orient: -6
+    padding: u + 1
+    spread: u + 1
+  columns:
+    left:
+    right:
+  rows:
+    bottom:
+    home:
+    top:
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Column arcs example, with two columns of three keys, each column following a dashed arc that curves to the right, and a red −6° arrow at each key for its added clockwise turn](./assets/points_arcs.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
 <br />
@@ -952,15 +1169,24 @@ points:
   mirror: <axis> # global mirror
 ```
 
+Ergogen applies these adjustments in a fixed order:
+
+1. Zone by zone, it lays out the keys, then applies the zone's `rotate`, then its `mirror`.
+2. Once all zones are done, it applies the global `rotate`.
+3. Last comes the global `mirror`.
+
 
 
 ### Rotation
 
 In this context, `rotate` can apply an angle to all relevant points, most often used to simulate the inter-half angle of one-piece boards.
-If specified at the zone level, it applies to the points of that zone only &ndash; if specified globally, it applies to all points.
+If specified at the zone level, it applies to the points of that zone only.
+If specified globally, it applies to all points, including the copies a zone-level `mirror` has already made.
+Like any mirrored point, those copies turn in the opposite direction from their sources.
 
 The origin of the rotation is always assumed to be `[0, 0]`.
-This doesn't matter for global rotations, but should be considered for zone-level ones.
+Keep that pivot in mind for zone-level rotations.
+During a global rotation, a zone with its own `mirror` only stays symmetric if that mirror axis is at `x = 0`.
 
 
 
@@ -970,26 +1196,33 @@ At this stage, all "original" points are declared and positioned.
 And since the default direction in Ergogen is left-to-right, this usually means the left side of the board.
 But there's usually two sides to a board, so to save us the work of replicating everything on the right, Ergogen offers a way to mirror "source" points automatically along an axis.
 
-If the `mirror` field is a number, it will be used as the x coordinate of the axis to mirror along.
-Otherwise, it's going to be treated as an anchor with an additional `distance` field, where the anchor defines an arbitrary reference point and `distance` defines how far away it should be from its eventual mirror image.
+The mirror axis is always vertical.
+When we set `mirror` to a number or a formula with units, Ergogen uses the result as the x coordinate of the axis.
+For example, `mirror: 4u` puts the axis at `x = 76`.
+If we give an anchor object instead, it sets a reference point, and an extra `distance` field sets how far that point is from its mirror image.
+So the axis lands at the anchor's x plus half the `distance` (which defaults to `0`), and the anchor's y doesn't matter.
 
-As with rotation, mirroring can be applied to individual zones, or all of them simultaneously at the end, depending on which of the above two `mirror` declarations we use.
+Each mirrored copy is named after its source with a `mirror_` prefix, so `matrix_pinky_home` becomes `mirror_matrix_pinky_home`.
+Its `colrow` gets the same prefix, and its `meta.mirrored` is `true` (`false` on the source).
+
+As with rotation, we can set `mirror` for a single zone or globally.
+The global `mirror` skips every point of a zone that has its own `mirror`, so nothing gets mirrored twice.
 
 :::caution
 The `mirror` field can have different meanings depending on its location in the config.
 As we just saw, `points.mirror` and `points.zones.<zone_name>.mirror` are for declaring what points should be mirrored to the other side and along what axis.
-These are not to be confused with the key-level `mirror` attribute (appearing at any of the 6 levels we've discussed for [inheritance](#inheritance)), which provides a way to override any other key-level attribute for mirrored versions of points.
+These are not to be confused with the key-level `mirror` attribute (appearing at any of levels 2 to 6 in the [inheritance](#inheritance) list), which provides a way to override any other key-level attribute for mirrored versions of points.
 :::
 
 Now if our design is symmetric, we're done.
 Otherwise, we need to use the `asym` key-level attribute to indicate which side any given point should appear on.
 If it's set as `source`, mirroring will simply skip this key, as it should only be present on the source side, as it was declared.
-If the `asym` field is set as `clone`, mirroring will "move" the point instead of copying it, because it should only appear on the mirrored side.
+If the `asym` field is set as `clone`, mirroring marks the source point as skipped, so only its mirrored copy remains.
 The default value of `both` assumes symmetry &ndash; so the given point should appear on both sides of the board.
 
 :::tip
 The `source`/`clone` pair was chosen to replace the old `left`/`right` as the canonical options for the `asym` field so as not to make any hardcoded assumptions about the spatial relationships between original and mirrored positions.
-But as aliases, `origin`/`image`, `base`/`derived`, `primary`/`seconday` and even the old `left`/`right` pairs are also supported, so feel free to use whichever makes most sense to you.
+But as aliases, `origin`/`image`, `base`/`derived`, `primary`/`secondary`, and even the old `left`/`right` pairs are also supported, so feel free to use whichever makes most sense to you.
 :::
 
 And this concludes point definitions.
@@ -1002,78 +1235,216 @@ This should be generic enough to describe any ergo layout, yet hopefully easy en
 
 ### Examples
 
-<details><summary>Zone-level adjustment</summary>
-<p>
+<details>
+<summary>Zone-level adjustment</summary>
 
-arst neio
+We can lay out both halves of an angled keyboard from one two-by-two `matrix` zone by setting `rotate` and `mirror` in the zone itself.
+The zone has no `anchor`, so it starts at `[0, 0]`, and `matrix_outer_bottom` sits right on the [rotation](#rotation) origin.
+`rotate: -20` turns the whole zone 20° clockwise around that point.
+So `matrix_outer_bottom` stays put and only turns to `-20°`.
+Meanwhile, `matrix_inner_bottom` swings down around that pivot.
+
+The `mirror` anchor finds `matrix_inner_bottom` at its rotated position.
+Ergogen puts the [mirror axis](#mirroring) `1.5u` to its right, half the `distance` of `3u`, so `mirror_matrix_inner_bottom` lands exactly `3u` away from its source.
+The mirrored keys turn 20° counterclockwise instead, so both halves lean in towards the axis.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        outer:
+        inner:
+      rows:
+        bottom:
+        top:
+      rotate: -20
+      mirror:
+        ref: matrix_inner_bottom
+        distance: 3u
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Zone-level adjustment example in three panels. The first shows the upright two-by-two zone. The second shows it turned 20° clockwise about [0, 0], with the upright state in gray. The third shows the blue mirrored half across a dashed axis, with a bracket marking the 3u between the inner bottom key and its copy](./assets/points_zone_adjust.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Post-adjustment zones</summary>
-<p>
+<details>
+<summary>Post-adjustment zones</summary>
 
-arst neio
+We keep the `matrix` zone from the previous example and add the highlighted `center` zone, a single key between the two halves.
+By then, `matrix` has already rotated and mirrored itself, so `center` can anchor to the adjusted points, mirror copies included.
+
+The `center` anchor uses [`aggregate`](#attributes) to average `matrix_inner_bottom` and its mirror image `mirror_matrix_inner_bottom`.
+In the Visualization tab, the average lands the key right on the mirror axis.
+The `-20°` and `20°` headings cancel out too, so the averaged point faces straight up at `0°`.
+With that heading, `shift: [0, -u]` moves it straight down by one unit.
+
+The `matrix` zone's `mirror` only copies that zone's own keys, so `center` gets no `mirror_center` twin.
+That's handy here, since the twin would land right on top of it.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        outer:
+        inner:
+      rows:
+        bottom:
+        top:
+      rotate: -20
+      mirror:
+        ref: matrix_inner_bottom
+        distance: 3u
+    # highlight-start
+    center:
+      anchor:
+        aggregate.parts:
+          - matrix_inner_bottom
+          - mirror_matrix_inner_bottom
+        shift: [0, -u]
+    # highlight-end
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Post-adjustment zones example, with both rotated halves of the matrix, a dashed line between the green and blue inner bottom keys, their averaged point halfway between them, and an arrow one unit down to the red center key](./assets/points_post_adjust.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>
 
-<details><summary>Asymmetry</summary>
-<p>
+<details>
+<summary>Asymmetry</summary>
 
-arst neio
-- don't forget a key-level mirror example here, too
+Here we build a one-piece board, with one Pro Micro on a bridge between the halves and a rotary encoder centered below it.
+The `encoder` zone is a single point `1.5u` to the right of `matrix_index_bottom`, half the mirror `distance`, so it sits right on the axis.
+It's also 7 mm lower, to clear the Pro Micro.
+With the default `both`, the global mirror would add a `mirror_encoder` on the same spot.
+Setting [`asym`](#mirroring) to `source` keeps just the one.
+
+The Pro Micro reads both halves, which can share their row pins, but each column needs a pin of its own.
+So every column stores its pin in a custom `column_net` field, and the key-level [`mirror`](#keys) override gives its mirror image a different one.
+The rows set `row_net` without an override, so both halves share `P16` and `P10`.
+
+The switches and diodes read those fields as `{{column_net}}` and `{{row_net}}`, so every key connects straight to its pins.
+Since the nets carry the Pro Micro's own pin names, the `promicro` footprint needs no `params`.
+It's turned so its USB port faces the top edge, and a second bridge rectangle around the encoder gives its pins room.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
 
 ```yaml
-
+points:
+  zones:
+    matrix:
+      columns:
+        pinky.key:
+          column_net: P21
+          # highlight-next-line
+          mirror.column_net: P14
+        ring.key:
+          stagger: 5
+          column_net: P20
+          # highlight-next-line
+          mirror.column_net: P15
+        index.key:
+          stagger: 2
+          column_net: P19
+          # highlight-next-line
+          mirror.column_net: P18
+      rows:
+        bottom.row_net: P16
+        home.row_net: P10
+    encoder:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [1.5u, -7]
+      # highlight-next-line
+      key.asym: source
+  mirror:
+    ref: matrix_index_bottom
+    distance: 3u
+outlines:
+  _keys:
+    - what: rectangle
+      where: true
+      size: 18
+      bound: true
+  _bridge:
+    - what: rectangle
+      where:
+        aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+      size: [3u, 36]
+    - what: rectangle
+      where: encoder
+      size: [3u, 18]
+  board:
+    - _keys
+    - _bridge
+pcbs:
+  main:
+    outlines:
+      edge:
+        outline: board
+    footprints:
+      keys:
+        what: mx
+        where: /matrix_/
+        params:
+          from: "{{colrow}}"
+          to: "{{column_net}}"
+      diodes:
+        what: diode
+        where: /matrix_/
+        adjust:
+          shift: [0, -4.7]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+      encoder:
+        what: rotary
+        where: encoder
+        params:
+          from: GND
+          to: P7
+          A: P8
+          B: P9
+          C: GND
+      mcu:
+        what: promicro
+        where:
+          aggregate.parts: [matrix_index_home, mirror_matrix_index_home]
+        adjust:
+          rotate: -90
 ```
 
 </TabItem>
 <TabItem value="visualization" label="Visualization">
 <div style={{textAlign: 'center'}}>
 
-<!-- ![name](./assets/file.png) -->
+![Asymmetry example: a one-piece board outline with a Pro Micro on the bridge between the halves, its USB port at the top edge, and a rotary encoder centered below it. Green dashed lines run down each column to its pin, P21, P20 and P19 on the left and P18, P15 and P14 on the right. Blue dashed lines join each row to P10 and P16 on both sides](./assets/points_asym.png)
 
 </div>
 </TabItem>
 </Tabs>
 
-</p>
 </details>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="182" viewBox="0 0 800 182">
+  <!--
+    Outlines overview: points -> shapes -> bound + add -> subtract.
+    Traced from Ergogen v4.3.0 output (run with -d) for this config:
+      points.zones.matrix:
+        columns: {pinky: , ring.key.stagger: 5, index.key.stagger: 2}
+        rows: {bottom: , home: }
+      outlines.plate:
+        - {what: rectangle, where: true, size: 18, bound: true}
+        - {what: rectangle, where: true, size: 14, operation: subtract}
+    Points from points/points.yaml; panel 2 from the 18 mm part without bound,
+    panel 3 from the bound 18 mm part alone, panel 4 from outlines/plate.svg.
+    Scale 2.8 px per mm. Within a panel: px = panel origin + 2.8 * (x + 9, 35 - y),
+    with (x, y) in Ergogen coordinates (y-up). Export at 800 x 182 with headless Chrome.
+  -->
+  <defs>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <pattern id="removed" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+      <rect width="5" height="5" fill="#fff0f0" />
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#ff9e9e" stroke-width="1.6" />
+    </pattern>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#000000" />
+    </marker>
+  </defs>
+  <rect id="background" width="800" height="182" fill="#ffffff" />
+  <g id="labels" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">
+    <text x="98.4" y="26">1. Points</text>
+    <text x="299.47" y="26">2. Shapes</text>
+    <text x="500.53" y="26">3. Bound + add</text>
+    <text x="701.6" y="26">4. Subtract</text>
+  </g>
+  <g id="arrows" stroke="#000000" stroke-width="1.6" fill="none" marker-end="url(#arrowhead)">
+    <path d="M 187.8 105.6 L 210.07 105.6" />
+    <path d="M 388.87 105.6 L 411.13 105.6" />
+    <path d="M 589.93 105.6 L 612.2 105.6" />
+  </g>
+  <g id="panel-1-points">
+      <use xlink:href="#point" x="45.2" y="142" />
+      <use xlink:href="#point" x="45.2" y="88.8" />
+      <use xlink:href="#point" x="98.4" y="128" />
+      <use xlink:href="#point" x="98.4" y="74.8" />
+      <use xlink:href="#point" x="151.6" y="122.4" />
+      <use xlink:href="#point" x="151.6" y="69.2" />
+  </g>
+  <g id="panel-2-shapes">
+    <g id="shapes-18mm" fill="none" stroke="#ff2626" stroke-width="1.6" stroke-linejoin="miter">
+      <path d="M 221.07 116.8 L 271.47 116.8 L 271.47 167.2 L 221.07 167.2 Z" />
+      <path d="M 221.07 63.6 L 271.47 63.6 L 271.47 114 L 221.07 114 Z" />
+      <path d="M 274.27 102.8 L 324.67 102.8 L 324.67 153.2 L 274.27 153.2 Z" />
+      <path d="M 274.27 49.6 L 324.67 49.6 L 324.67 100 L 274.27 100 Z" />
+      <path d="M 327.47 97.2 L 377.87 97.2 L 377.87 147.6 L 327.47 147.6 Z" />
+      <path d="M 327.47 44 L 377.87 44 L 377.87 94.4 L 327.47 94.4 Z" />
+    </g>
+    <g id="points-2">
+      <use xlink:href="#point" x="246.27" y="142" />
+      <use xlink:href="#point" x="246.27" y="88.8" />
+      <use xlink:href="#point" x="299.47" y="128" />
+      <use xlink:href="#point" x="299.47" y="74.8" />
+      <use xlink:href="#point" x="352.67" y="122.4" />
+      <use xlink:href="#point" x="352.67" y="69.2" />
+    </g>
+  </g>
+  <g id="panel-3-bound-add">
+    <g id="unbound-18mm" fill="none" stroke="#b5b5b5" stroke-width="1">
+      <path d="M 422.13 116.8 L 472.53 116.8 L 472.53 167.2 L 422.13 167.2 Z" />
+      <path d="M 422.13 63.6 L 472.53 63.6 L 472.53 114 L 422.13 114 Z" />
+      <path d="M 475.33 102.8 L 525.73 102.8 L 525.73 153.2 L 475.33 153.2 Z" />
+      <path d="M 475.33 49.6 L 525.73 49.6 L 525.73 100 L 475.33 100 Z" />
+      <path d="M 528.53 97.2 L 578.93 97.2 L 578.93 147.6 L 528.53 147.6 Z" />
+      <path d="M 528.53 44 L 578.93 44 L 578.93 94.4 L 528.53 94.4 Z" />
+    </g>
+    <path id="outline-3" d="M 422.13 167.2 L 422.13 63.6 L 475.33 63.6 L 475.33 49.6 L 528.53 49.6 L 528.53 44 L 578.93 44 L 578.93 147.6 L 525.73 147.6 L 525.73 153.2 L 472.53 153.2 L 472.53 167.2 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <g id="points-3">
+      <use xlink:href="#point" x="447.33" y="142" />
+      <use xlink:href="#point" x="447.33" y="88.8" />
+      <use xlink:href="#point" x="500.53" y="128" />
+      <use xlink:href="#point" x="500.53" y="74.8" />
+      <use xlink:href="#point" x="553.73" y="122.4" />
+      <use xlink:href="#point" x="553.73" y="69.2" />
+    </g>
+  </g>
+  <g id="panel-4-subtract">
+    <g id="holes-14mm" fill="url(#removed)" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter">
+      <path d="M 628.8 122.4 L 668 122.4 L 668 161.6 L 628.8 161.6 Z" />
+      <path d="M 628.8 69.2 L 668 69.2 L 668 108.4 L 628.8 108.4 Z" />
+      <path d="M 682 108.4 L 721.2 108.4 L 721.2 147.6 L 682 147.6 Z" />
+      <path d="M 682 55.2 L 721.2 55.2 L 721.2 94.4 L 682 94.4 Z" />
+      <path d="M 735.2 102.8 L 774.4 102.8 L 774.4 142 L 735.2 142 Z" />
+      <path d="M 735.2 49.6 L 774.4 49.6 L 774.4 88.8 L 735.2 88.8 Z" />
+    </g>
+    <path id="outline-4" d="M 623.2 167.2 L 623.2 63.6 L 676.4 63.6 L 676.4 49.6 L 729.6 49.6 L 729.6 44 L 780 44 L 780 147.6 L 726.8 147.6 L 726.8 153.2 L 673.6 153.2 L 673.6 167.2 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <g id="points-4">
+      <use xlink:href="#point" x="648.4" y="142" />
+      <use xlink:href="#point" x="648.4" y="88.8" />
+      <use xlink:href="#point" x="701.6" y="128" />
+      <use xlink:href="#point" x="701.6" y="74.8" />
+      <use xlink:href="#point" x="754.8" y="122.4" />
+      <use xlink:href="#point" x="754.8" y="69.2" />
+    </g>
+  </g>
+</svg>

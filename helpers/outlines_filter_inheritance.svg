@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Filter example "Multiple tags and inheritance" in docs/outlines.md: which keys each `where` selects.
+     Drawn from Ergogen v4.3.0 output (run with -d): points/points.yaml
+     for the keys, and outlines/<part>.yaml for the squares each part places.
+     one_unit (where: cap_1u): matrix_pinky_bottom, matrix_pinky_home, matrix_ring_bottom, matrix_ring_home, matrix_index_bottom, matrix_index_home, thumbs_tucky, squares of 14 mm.
+     big_thumb (where: [[thumb, cap_1_5u]]): thumbs_reachy, squares of 14 mm.
+     other_thumb (where: [[thumb, -cap_1_5u]]): thumbs_tucky, squares of 14 mm.
+     One 600 x 360 panel per part, top to bottom. Inside a panel, px = 154 + 5x and
+     py = 189 - 5y (5 px per mm, [0, 0] at matrix_pinky_bottom).
+     Exported at 600 x 1080 with headless Chrome. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1080" viewBox="0 0 600 1080">
+  <rect id="background" x="0" y="0" width="600" height="1080" fill="#ffffff"/>
+  <g id="matrix_pinky_bottom" transform="translate(154, 189)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">pinky_bottom</text>
+  </g>
+  <g id="matrix_pinky_home" transform="translate(154, 94)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">pinky_home</text>
+  </g>
+  <g id="matrix_ring_bottom" transform="translate(249, 164)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">ring_bottom</text>
+  </g>
+  <g id="matrix_ring_home" transform="translate(249, 69)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">ring_home</text>
+  </g>
+  <g id="matrix_index_bottom" transform="translate(344, 154)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">index_bottom</text>
+  </g>
+  <g id="matrix_index_home" transform="translate(344, 59)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">index_home</text>
+  </g>
+  <g id="thumbs_tucky" transform="translate(344, 269)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">thumbs_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">tucky</text>
+  </g>
+  <g id="thumbs_reachy" transform="translate(449, 269) rotate(15)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">thumbs_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">reachy</text>
+  </g>
+  <text x="300" y="342" style="font-size:16px;font-family:'Liberation Sans', sans-serif;fill:#000000;text-anchor:middle">where: cap_1u</text>
+  <g id="matrix_pinky_bottom" transform="translate(154, 549)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">pinky_bottom</text>
+  </g>
+  <g id="matrix_pinky_home" transform="translate(154, 454)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">pinky_home</text>
+  </g>
+  <g id="matrix_ring_bottom" transform="translate(249, 524)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">ring_bottom</text>
+  </g>
+  <g id="matrix_ring_home" transform="translate(249, 429)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">ring_home</text>
+  </g>
+  <g id="matrix_index_bottom" transform="translate(344, 514)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">index_bottom</text>
+  </g>
+  <g id="matrix_index_home" transform="translate(344, 419)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">index_home</text>
+  </g>
+  <g id="thumbs_tucky" transform="translate(344, 629)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">thumbs_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">tucky</text>
+  </g>
+  <g id="thumbs_reachy" transform="translate(449, 629) rotate(15)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">thumbs_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">reachy</text>
+  </g>
+  <text x="300" y="702" style="font-size:16px;font-family:'Liberation Sans', sans-serif;fill:#000000;text-anchor:middle">where: [[thumb, cap_1_5u]]</text>
+  <g id="matrix_pinky_bottom" transform="translate(154, 909)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">pinky_bottom</text>
+  </g>
+  <g id="matrix_pinky_home" transform="translate(154, 814)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">pinky_home</text>
+  </g>
+  <g id="matrix_ring_bottom" transform="translate(249, 884)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">ring_bottom</text>
+  </g>
+  <g id="matrix_ring_home" transform="translate(249, 789)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">ring_home</text>
+  </g>
+  <g id="matrix_index_bottom" transform="translate(344, 874)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">index_bottom</text>
+  </g>
+  <g id="matrix_index_home" transform="translate(344, 779)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">matrix_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">index_home</text>
+  </g>
+  <g id="thumbs_tucky" transform="translate(344, 989)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:#ffe3e3;stroke:#ff2626;stroke-width:1.6"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">thumbs_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">tucky</text>
+  </g>
+  <g id="thumbs_reachy" transform="translate(449, 989) rotate(15)">
+    <rect x="-35" y="-35" width="70" height="70" style="fill:none;stroke:#b5b5b5;stroke-width:1"/>
+    <circle cx="0" cy="0" r="5" style="fill:#ffffff;stroke:#808080;stroke-width:1.6"/>
+    <path d="M 0,-2 V -8" style="fill:none;stroke:#808080;stroke-width:2.2"/>
+    <text x="0" y="19" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">thumbs_</text>
+    <text x="0" y="30" style="font-size:10px;font-family:'Liberation Sans', sans-serif;fill:#808080;text-anchor:middle">reachy</text>
+  </g>
+  <text x="300" y="1062" style="font-size:16px;font-family:'Liberation Sans', sans-serif;fill:#000000;text-anchor:middle">where: [[thumb, -cap_1_5u]]</text>
+</svg>

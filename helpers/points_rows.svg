@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Row overrides" example in docs/points.md, exported to docs/assets/points_rows.png.
+     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at the
+     scale of helpers/zone_layout.svg's layout_*.png frames (5.0217 px per mm).
+     Red: the key-specific 1.5u key. Pale dashed: where matrix_pinky_top would sit
+     without $unset. Dashed gray: the row-wide home padding of u + 3. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="467" viewBox="0 0 600 467">
+  <rect id="frame" x="0" y="0" width="600" height="467" style="fill:#ffffff;stroke:none" />
+  <rect id="key-pinky_bottom" x="77.71" y="307.89" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-ring_bottom" x="173.12" y="307.89" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-ring_home" x="173.12" y="212.48" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-ring_top" x="173.12" y="102.00" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-middle_bottom" x="268.53" y="307.89" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-middle_home" x="268.53" y="212.48" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-middle_top" x="268.53" y="102.00" width="90.39" height="90.39" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-pinky_home" x="30.00" y="212.48" width="138.10" height="90.39" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-pinky_top-unset" x="53.85" y="102.00" width="90.39" height="90.39" style="fill:none;stroke:#ffcccc;stroke-width:2.91;stroke-linecap:round;stroke-dasharray:6.57,3.28" />
+  <path id="ghost-cross" d="M 90.05,138.20 L 108.05,156.20 M 108.05,138.20 L 90.05,156.20" style="fill:none;stroke:#ffcccc;stroke-width:4.36;stroke-linecap:round" />
+  <path id="guide-padding" d="M 313.73,257.68 H 373.00 V 147.20 H 313.73" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt;stroke-linejoin:miter" />
+  <g id="point-pinky_bottom"><circle cx="122.90" cy="353.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="119.86" y="330.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-pinky_home"><circle cx="99.05" cy="257.68" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="96.00" y="235.51" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-ring_bottom"><circle cx="218.31" cy="353.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="215.27" y="330.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-ring_home"><circle cx="218.31" cy="257.68" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="215.27" y="235.51" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-ring_top"><circle cx="218.31" cy="147.20" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="215.27" y="125.03" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-middle_bottom"><circle cx="313.73" cy="353.09" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="310.68" y="330.92" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-middle_home"><circle cx="313.73" cy="257.68" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="310.68" y="235.51" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="point-middle_top"><circle cx="313.73" cy="147.20" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="310.68" y="125.03" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <text id="label-row-wide" x="389.00" y="201.44" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">Row-wide</text>
+  <text id="label-padding" x="389.00" y="235.44" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">u + 3</text>
+  <text id="label-key-specific" x="30.00" y="452.00" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">Key-specific</text>
+  <path id="arrow-key-specific" d="M 41.85,414.00 C 39.85,372.00 51.85,346.00 53.85,309.87" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="arrow-key-specific-head" d="M 47.26,320.49 L 53.85,309.87 L 59.23,321.16" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-unset" x="191.05" y="58.00" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">$unset</text>
+  <path id="arrow-unset" d="M 181.05,44.00 C 139.05,46.00 107.05,58.00 107.05,95.00" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="arrow-unset-head" d="M 113.04,84.04 L 107.05,95.00 L 101.06,84.04" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+</svg>

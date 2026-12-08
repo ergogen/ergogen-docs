@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="190" viewBox="0 0 600 190">
+  <!--
+    Outlines example "SVG": one blocky "L" path, its origin, and how it lands on a mirrored point.
+    Traced from Ergogen v4.3.0 output (run with -d) for the config in docs/outlines.md:
+      points:
+        zones.matrix:
+        mirror: 10
+      outlines:
+        flipped:  [{what: svg, where: true, paths: "M 0 0 H 2 V 10 H 8 V 12 H 0 Z", origin: [4, -6]}]
+        as_drawn: [{what: svg, where: true, paths: "M 0 0 H 2 V 10 H 8 V 12 H 0 Z", origin: [4, -6], resist: true}]
+    Points from points/points.yaml: matrix [0, 0, 0], mirror_matrix [20, 0, 0], mirror axis x = 10.
+    Panel 2 from outlines/flipped.svg, panel 3 from outlines/as_drawn.svg (both span x -4..24, y -6..6):
+      source L  (-4, 6) (-2, 6) (-2, -4) (4, -4) (4, -6) (-4, -6)
+      flipped   (24, 6) (24, -6) (16, -6) (16, -4) (22, -4) (22, 6)
+      as drawn  (16, 6) (18, 6) (18, -4) (24, -4) (24, -6) (16, -6)
+    Scale 5.5 px per mm in every panel.
+    Panel 1 shows the path in its own SVG coordinates (y down): px = (60 + 5.5 sx, 77 + 5.5 sy),
+    with the origin at SVG (4, 6), which the config writes as [4, -6].
+    Panel 2: px = (245 + 5.5 x, 110 - 5.5 y). Panel 3: px = (445 + 5.5 x, 110 - 5.5 y) (Ergogen coordinates, y-up).
+    Export at 600 x 190 with headless Chrome.
+  -->
+  <defs>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <marker id="axis-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#808080" />
+    </marker>
+  </defs>
+  <rect id="background" width="600" height="190" fill="#ffffff" />
+  <g id="headings" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">
+    <text x="100" y="26">1. Path and origin</text>
+    <text x="300" y="26">2. On a mirrored point</text>
+    <text x="500" y="26">3. resist: true</text>
+  </g>
+  <g id="panel-1-path-and-origin">
+    <g id="origin-guides" stroke="#b5b5b5" stroke-width="1" stroke-dasharray="3 3" fill="none">
+      <path d="M 82 110 L 82 77" />
+      <path d="M 82 110 L 60 110" />
+    </g>
+    <g id="svg-axes" stroke="#808080" stroke-width="1.2" fill="none" marker-end="url(#axis-head)">
+      <path d="M 60 77 L 134 77" />
+      <path d="M 60 77 L 60 168" />
+    </g>
+    <g id="axis-ticks" stroke="#808080" stroke-width="1.2">
+      <path d="M 82 73 L 82 81" />
+      <path d="M 56 110 L 64 110" />
+    </g>
+    <path id="path-l" d="M 60 77 L 71 77 L 71 132 L 104 132 L 104 143 L 60 143 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <circle id="origin" cx="82" cy="110" r="4" fill="#52b413" />
+    <g id="axis-labels" font-family="sans-serif" font-size="14" fill="#000000">
+      <text x="142" y="82">x</text>
+      <text x="60" y="184" text-anchor="middle">y</text>
+      <text x="82" y="67" text-anchor="middle">4</text>
+      <text x="51" y="115" text-anchor="end">6</text>
+    </g>
+    <g id="origin-label" font-family="sans-serif" font-size="14" fill="#000000">
+      <text x="113" y="107">origin:</text>
+      <text x="113" y="124">[4, -6]</text>
+    </g>
+  </g>
+  <g id="panel-2-mirrored">
+    <path id="mirror-axis-2" d="M 300 60 L 300 160" stroke="#b5b5b5" stroke-width="1.5" stroke-dasharray="6 4" fill="none" />
+    <path id="source-2" d="M 223 77 L 234 77 L 234 132 L 267 132 L 267 143 L 223 143 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <path id="flipped-copy-2" d="M 377 77 L 377 143 L 333 143 L 333 132 L 366 132 L 366 77 Z" fill="none" stroke="#0589de" stroke-width="1.6" stroke-linejoin="miter" />
+    <use xlink:href="#point" x="245" y="110" />
+    <use xlink:href="#point" x="355" y="110" />
+  </g>
+  <g id="panel-3-resist">
+    <path id="mirror-axis-3" d="M 500 60 L 500 160" stroke="#b5b5b5" stroke-width="1.5" stroke-dasharray="6 4" fill="none" />
+    <path id="source-3" d="M 423 77 L 434 77 L 434 132 L 467 132 L 467 143 L 423 143 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <path id="unflipped-copy-3" d="M 533 77 L 544 77 L 544 132 L 577 132 L 577 143 L 533 143 Z" fill="none" stroke="#0589de" stroke-width="1.6" stroke-linejoin="miter" />
+    <use xlink:href="#point" x="445" y="110" />
+    <use xlink:href="#point" x="555" y="110" />
+  </g>
+</svg>

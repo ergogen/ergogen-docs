@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Intersect aggregate example (docs/points.md, "Intersecting").
+  Exported to docs/assets/anchor_intersect.png at 500x581.
+  Each panel is a group centered on Ergogen [0, 0]; the grid square spans +/-20 mm,
+  so 1 mm = 3.95 px in both X and Y. Markers: ring plus tick, tick = +Y heading.
+  Dashed lines: the line through each part, along its heading.
+  Parts: [-10, 0, -45deg] (green), [10, 0, 45deg] (blue).
+  Intersection: [0, 10, 0deg]. After shift/rotate: [0, 20, 180deg].
+-->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="500" height="581" viewBox="0 0 500 581">
+  <rect id="frame" x="0" y="0" width="500" height="581" fill="#ffffff" />
+  <g id="panel-0" transform="translate(134,103)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p0-part1" transform="translate(-39.5,0) rotate(45)" fill="none" stroke="#52b413" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <g id="p0-part2" transform="translate(39.5,0) rotate(-45)" fill="none" stroke="#0589de" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <text x="115" y="0" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">0. Parts</text>
+  </g>
+  <g id="panel-1" transform="translate(134,290.5)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <path id="p1-line1" d="M -79,39.5 L 39.5,-79" fill="none" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="6 4" />
+      <path id="p1-line2" d="M 79,39.5 L -39.5,-79" fill="none" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="6 4" />
+      <g id="p1-part1" transform="translate(-39.5,0) rotate(45)" fill="none" stroke="#52b413" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <g id="p1-part2" transform="translate(39.5,0) rotate(-45)" fill="none" stroke="#0589de" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <g id="p1-result" transform="translate(0,-39.5) rotate(0)" fill="none" stroke="#000000" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <text x="115" y="0" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">1. Intersect</text>
+  </g>
+  <g id="panel-2" transform="translate(134,478)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <path id="p2-line1" d="M -79,39.5 L 39.5,-79" fill="none" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="6 4" />
+      <path id="p2-line2" d="M 79,39.5 L -39.5,-79" fill="none" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="6 4" />
+      <g id="p2-part1" transform="translate(-39.5,0) rotate(45)" fill="none" stroke="#52b413" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <g id="p2-part2" transform="translate(39.5,0) rotate(-45)" fill="none" stroke="#0589de" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <g id="p2-result" transform="translate(0,-79) rotate(-180)" fill="none" stroke="#ff2626" stroke-width="3.101">
+        <circle r="9.946" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" />
+      </g>
+      <text x="115" y="0" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">2. Postprocess</text>
+  </g>
+</svg>

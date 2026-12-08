@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Follow-the-dots anchor example (docs/points.md, "Follow-the-dots").
+  Exported to docs/assets/anchor_follow.png at 680x576.
+  Each panel is a group centered on Ergogen [0, 0]. The circle is the unit circle,
+  so 1 mm = 79 px in both X and Y. Markers: ring plus tick, tick = +Y heading.
+  Red marks what the step changed: the ring for a move, the tick for a turn.
+  Green: the existing point `center` at [0, 0, 0deg], which step 5 turns towards.
+  Dashed line: from the point to `center`, along its new heading.
+  Steps (Ergogen v4.3.0): [0, 0, 0deg], [0, 0, 45deg], [0.707, 0.707, 45deg],
+  [0.707, 0.707, 180deg], [-0.293, 0.707, 180deg], [-0.293, 0.707, -157.5deg].
+-->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="680" height="576" viewBox="0 0 680 576">
+  <rect id="frame" x="0" y="0" width="680" height="576" fill="#ffffff" />
+  <g id="panel-0" transform="translate(246,100)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p0-point" transform="translate(0,0) rotate(0)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#000000" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#000000" />
+      </g>
+      <text x="-101" y="9.561" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">0. Start</text>
+  </g>
+  <g id="panel-1" transform="translate(434,100)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p1-point" transform="translate(0,0) rotate(-45)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#000000" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#ff2626" />
+      </g>
+      <text x="101" y="9.561" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">1. Orient</text>
+  </g>
+  <g id="panel-2" transform="translate(246,288)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p2-point" transform="translate(55.861,-55.861) rotate(-45)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#ff2626" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#000000" />
+      </g>
+      <text x="-101" y="9.561" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">2. Shift</text>
+  </g>
+  <g id="panel-3" transform="translate(434,288)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p3-point" transform="translate(55.861,-55.861) rotate(-180)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#000000" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#ff2626" />
+      </g>
+      <text x="101" y="9.561" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">3. Rotate</text>
+  </g>
+  <g id="panel-4" transform="translate(246,476)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p4-point" transform="translate(-23.139,-55.861) rotate(-180)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#ff2626" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#000000" />
+      </g>
+      <text x="-101" y="-6.177" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">4. Shift</text>
+      <text x="-101" y="25.299" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">(again)</text>
+  </g>
+  <g id="panel-5" transform="translate(434,476)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <path id="p5-sight" d="M -16.442,-39.694 L -5.166,-12.472" fill="none" stroke="#8c8c8c" stroke-width="1.5" stroke-dasharray="6 4" />
+      <g id="p5-center" transform="translate(0,0) rotate(0)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#52b413" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#52b413" />
+      </g>
+      <g id="p5-point" transform="translate(-23.139,-55.861) rotate(157.5)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#000000" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#ff2626" />
+      </g>
+      <text x="101" y="-6.177" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">5. Rotate</text>
+      <text x="101" y="25.299" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">(towards)</text>
+  </g>
+</svg>

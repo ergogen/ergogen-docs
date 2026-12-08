@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="290" viewBox="0 0 600 290">
+  <!--
+    Outlines example "Path": one path around the 3x2 matrix, with arcs for its top and bottom edges.
+    Traced from Ergogen v4.3.0 output (run with -d) for
+      points.zones.matrix: pinky/ring/index x bottom/home, ring.key.stagger 5, index.key.stagger 2
+      outlines:
+        board:
+          - what: path
+            segments:
+              - {type: arc,  points: [{ref: matrix_pinky_home, shift: [-9, 9]},
+                                      {ref: matrix_ring_home, shift: [0, 11]},
+                                      {ref: matrix_index_home, shift: [9, 9]}]}
+              - {type: line, points: [{ref: matrix_index_bottom, shift: [9, -9]}]}
+              - {type: arc,  points: [{ref: matrix_ring_bottom, shift: [0, -15]},
+                                      {ref: matrix_pinky_bottom, shift: [-9, -9]}]}
+    Points from points/points.yaml (x, y in Ergogen coordinates, y-up):
+      matrix_pinky_bottom [0, 0]   matrix_pinky_home [0, 19]
+      matrix_ring_bottom  [19, 5]  matrix_ring_home  [19, 24]
+      matrix_index_bottom [38, 7]  matrix_index_home [38, 26]
+    Every key is its 18 x 18 mm width and height from meta.
+    The six listed points, in the order the config lists them (y-up):
+      [-9, 28]  [19, 35]  [47, 35]  [47, -2]  [19, -10]  [-9, -9]
+    Outline from outlines/board.svg, 56 x 46.483 mm:
+      top arc    radius 116.345, from [-9, 28] through [19, 35] to [47, 35], highest at y = 35.845
+      right side a line from [47, 35] to [47, -2]
+      bottom arc radius 91.36, from [47, -2] through [19, -10] to [-9, -9], lowest at y = -10.638
+      left side  the line Ergogen adds to close the shape, from [-9, -9] to [-9, 28]
+
+    Drawing units: the "board" group is in millimeters, y-down (SVG y = -Ergogen y),
+    scaled 5 px per mm like the other single-panel Outlines figures, with the Ergogen origin
+    (matrix_pinky_bottom) at px (205, 208). A key is 90 px.
+    Strokes use non-scaling-stroke, so their widths are in px.
+    The outline spans px 160..440 and py 28.8..261.2, centered in the frame.
+    A red dot marks each listed point, as in outlines_hull.svg.
+    Export at 600 x 290 with headless Chrome.
+  -->
+  <defs>
+    <style>
+      .key { fill: none; stroke: #b5b5b5; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .dot { fill: #ff2626; stroke: none; }
+      .path { fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    </style>
+  </defs>
+  <rect id="background" width="600" height="290" fill="#ffffff" />
+  <g id="board" transform="translate(205, 208) scale(5)">
+    <g id="keys">
+      <rect class="key" x="-9" y="-9" width="18" height="18" transform="translate(0, 0)" /><!-- matrix_pinky_bottom -->
+      <rect class="key" x="-9" y="-9" width="18" height="18" transform="translate(0, -19)" /><!-- matrix_pinky_home -->
+      <rect class="key" x="-9" y="-9" width="18" height="18" transform="translate(19, -5)" /><!-- matrix_ring_bottom -->
+      <rect class="key" x="-9" y="-9" width="18" height="18" transform="translate(19, -24)" /><!-- matrix_ring_home -->
+      <rect class="key" x="-9" y="-9" width="18" height="18" transform="translate(38, -7)" /><!-- matrix_index_bottom -->
+      <rect class="key" x="-9" y="-9" width="18" height="18" transform="translate(38, -26)" /><!-- matrix_index_home -->
+    </g>
+    <path class="path" d="M -9 -28 A 116.345 116.345 0 0 1 47 -35 L 47 2 A 91.36 91.36 0 0 1 -9 9 Z" />
+    <g id="dots">
+      <circle class="dot" cx="-9" cy="-28" r="0.64" /><!-- matrix_pinky_home, shift [-9, 9] -->
+      <circle class="dot" cx="19" cy="-35" r="0.64" /><!-- matrix_ring_home, shift [0, 11] -->
+      <circle class="dot" cx="47" cy="-35" r="0.64" /><!-- matrix_index_home, shift [9, 9] -->
+      <circle class="dot" cx="47" cy="2" r="0.64" /><!-- matrix_index_bottom, shift [9, -9] -->
+      <circle class="dot" cx="19" cy="10" r="0.64" /><!-- matrix_ring_bottom, shift [0, -15] -->
+      <circle class="dot" cx="-9" cy="9" r="0.64" /><!-- matrix_pinky_bottom, shift [-9, -9] -->
+    </g>
+  </g>
+</svg>

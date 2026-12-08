@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360">
+  <!--
+    Outlines filter example "Negation": which keys `where: -/pinky/` selects.
+    Copied from the Tags figure (helpers/outlines_filter_tags.svg), the template for all five
+    filter figures (Tags, Regexes, Negation, Full filters, Combination); key positions, sizes,
+    names, fonts, colours and caption style are unchanged.
+    Traced from Ergogen v4.3.0 output (run with -d) for the shared filter base:
+      points.zones:
+        matrix:
+          key.tags: [alpha]
+          columns: {pinky: , ring.key.stagger: 5, index.key.stagger: 2}
+          rows: {bottom: , home: }
+        thumbs:
+          key.tags: [thumb]
+          anchor: {ref: matrix_index_bottom, shift: [0, -u - 4]}
+          columns: {tucky: , reachy.key: {spread: 21, splay: -15}}
+      outlines:
+        negation: [{what: rectangle, where: -/pinky/, size: 14}]
+    Result: six squares, every key except matrix_pinky_bottom and matrix_pinky_home.
+    Points from points/points.yaml (x, y, r in Ergogen coordinates, y-up):
+      matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
+      matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
+      matrix_index_bottom [38, 7, 0]   matrix_index_home [38, 26, 0]
+      thumbs_tucky        [38, -16, 0] thumbs_reachy     [59, -16, -15]
+    Each key is a 14 x 14 mm switch square (not the 18 x 18 mm key size from meta), the
+    `size: 14` the outline places, so the selected squares match outlines/negation.svg exactly (corners of thumbs_reachy at
+    [50.43, -20.95], [63.95, -24.57], [67.57, -11.05], [54.05, -7.43]).
+    Names are split after the zone prefix to fit inside the square.
+
+    Panel: the group "panel" holds the keys and the caption and fills y 0..360.
+    Inside it, "keys" is drawn at 5 px per mm with the Ergogen origin (matrix_pinky_bottom)
+    at (154, 189): px = 154 + 5x, py = 189 - 5y. Ergogen rotations are counterclockwise,
+    so r = -15 becomes rotate(15) in SVG. Keys span px 119..492, py 24..312.
+    To mark a key as selected, add the class "selected" to its group; nothing else changes.
+    To mark a key as excluded by the negation, leave it unselected and add
+    <use xlink:href="#excluded" x="25" y="-25" /> to its group: a small grey cross in the
+    square's top-right corner.
+    To stack two panels (Full filters, Combination), copy "panel" with transform
+    translate(0, 360), give the copy's groups new ids, and make the canvas 600 x 720.
+    Export at 600 x 360 with headless Chrome.
+  -->
+  <defs>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <g id="excluded" stroke="#808080" stroke-width="1.6" stroke-linecap="round">
+      <line x1="-4" y1="-4" x2="4" y2="4" />
+      <line x1="-4" y1="4" x2="4" y2="-4" />
+    </g>
+    <style>
+      .key rect { fill: none; stroke: #b5b5b5; stroke-width: 1; }
+      .key.selected rect { fill: #ffe3e3; stroke: #ff2626; stroke-width: 1.6; }
+      .key text { font-family: sans-serif; font-size: 10px; fill: #808080; text-anchor: middle; }
+      .caption { font-family: sans-serif; font-size: 16px; fill: #000000; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect id="background" width="600" height="360" fill="#ffffff" />
+  <g id="panel">
+    <g id="keys" transform="translate(154, 189)">
+      <g id="matrix_pinky_bottom" class="key" transform="translate(0, 0)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <use xlink:href="#excluded" x="25" y="-25" />
+        <text y="19">matrix_</text>
+        <text y="30">pinky_bottom</text>
+      </g>
+      <g id="matrix_pinky_home" class="key" transform="translate(0, -95)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <use xlink:href="#excluded" x="25" y="-25" />
+        <text y="19">matrix_</text>
+        <text y="30">pinky_home</text>
+      </g>
+      <g id="matrix_ring_bottom" class="key selected" transform="translate(95, -25)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">ring_bottom</text>
+      </g>
+      <g id="matrix_ring_home" class="key selected" transform="translate(95, -120)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">ring_home</text>
+      </g>
+      <g id="matrix_index_bottom" class="key selected" transform="translate(190, -35)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">index_bottom</text>
+      </g>
+      <g id="matrix_index_home" class="key selected" transform="translate(190, -130)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">index_home</text>
+      </g>
+      <g id="thumbs_tucky" class="key selected" transform="translate(190, 80)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">thumbs_</text>
+        <text y="30">tucky</text>
+      </g>
+      <g id="thumbs_reachy" class="key selected" transform="translate(295, 80) rotate(15)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">thumbs_</text>
+        <text y="30">reachy</text>
+      </g>
+    </g>
+    <text id="caption" class="caption" x="300" y="342">where: -/pinky/</text>
+  </g>
+</svg>

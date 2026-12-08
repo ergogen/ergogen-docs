@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Asymmetry" example in docs/points.md, exported to docs/assets/points_asym.png.
+     Traced from Ergogen v4.3.0 output for that config, at 3.0 px per mm:
+     the edge is the outlines/board.svg path, unchanged; switches are 14 mm squares at the points
+     in points/points.yaml; the Pro Micro is the promicro footprint's silkscreen body (33.02 x 17.78 mm)
+     and Dwgs.User USB overhang, placed at its (at 66.5 -26 -90) in pcbs/main.kicad_pcb, port up, in light gray with a 14 px label centered between the body's bottom and the port.
+     The encoder is an Alps EC11E body (12 x 11.7 mm) with its 6 mm D-cut shaft (flat at 4.5 mm), at the rotary footprint's
+     (at 66.5 0 0), on the mirror axis below the Pro Micro, in the same light gray.
+     Green dashed lines join each column's keys and end at its column_net below the board.
+     Blue dashed lines join each row's keys on a half and end at its row_net beside the board.
+     Coordinates were computed from those numbers with a script. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+  <rect id="frame" x="0" y="0" width="600" height="240" style="fill:#ffffff;stroke:none" />
+  <path id="edge" d="M 73.50,184.91 L 73.50,73.91 L 130.50,73.91 L 130.50,58.91 L 187.50,58.91 L 187.50,52.91 L 214.50,52.91 L 214.50,25.91 L 385.50,25.91 L 385.50,52.91 L 412.50,52.91 L 412.50,58.91 L 469.50,58.91 L 469.50,73.91 L 526.50,73.91 L 526.50,184.91 L 472.50,184.91 L 472.50,169.91 L 415.50,169.91 L 415.50,163.91 L 385.50,163.91 L 385.50,184.91 L 214.50,184.91 L 214.50,163.91 L 184.50,163.91 L 184.50,169.91 L 127.50,169.91 L 127.50,184.91 L 73.50,184.91 Z" style="fill:none;stroke:#000000;stroke-width:2.0;stroke-linejoin:miter" />
+  <rect id="switch-matrix_pinky_bottom" x="79.50" y="136.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-matrix_pinky_home" x="79.50" y="79.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-matrix_ring_bottom" x="136.50" y="121.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-matrix_ring_home" x="136.50" y="64.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-matrix_index_bottom" x="193.50" y="115.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-matrix_index_home" x="193.50" y="58.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-mirror_matrix_pinky_bottom" x="478.50" y="136.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-mirror_matrix_pinky_home" x="478.50" y="79.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-mirror_matrix_ring_bottom" x="421.50" y="121.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-mirror_matrix_ring_home" x="421.50" y="64.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-mirror_matrix_index_bottom" x="364.50" y="115.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="switch-mirror_matrix_index_home" x="364.50" y="58.91" width="42.00" height="42.00" style="fill:none;stroke:#808080;stroke-width:1.6" />
+  <rect id="mcu" x="273.33" y="26.57" width="53.34" height="99.06" style="fill:#ffffff;stroke:#b5b5b5;stroke-width:1.6" />
+  <rect id="mcu-usb" x="288.57" y="22.00" width="22.86" height="15.24" style="fill:#ffffff;stroke:#b5b5b5;stroke-width:1.6" />
+  <text id="mcu-label" x="300.00" y="81.44" transform="rotate(-90 300.00 81.44)" style="font-size:14.0px;font-family:'DejaVu Sans',sans-serif;fill:#b5b5b5;text-anchor:middle;dominant-baseline:central">Pro Micro</text>
+  <rect id="encoder" x="281.64" y="140.24" width="36.00" height="35.10" style="fill:#ffffff;stroke:#b5b5b5;stroke-width:1.6" />
+  <path id="encoder-shaft" d="M 291.85,153.29 L 307.43,153.29 A 9.00,9.00 0 1 1 291.85,153.29 Z" style="fill:none;stroke:#b5b5b5;stroke-width:1.6;stroke-linejoin:miter" />
+  <path id="column-pinky" d="M 100.50,100.91 V 199.91" style="stroke:#52b413;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none" />
+  <text id="column-label-pinky" x="100.50" y="221.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#52b413;text-anchor:middle">P21</text>
+  <path id="column-ring" d="M 157.50,85.91 V 199.91" style="stroke:#52b413;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none" />
+  <text id="column-label-ring" x="157.50" y="221.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#52b413;text-anchor:middle">P20</text>
+  <path id="column-index" d="M 214.50,79.91 V 199.91" style="stroke:#52b413;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none" />
+  <text id="column-label-index" x="214.50" y="221.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#52b413;text-anchor:middle">P19</text>
+  <path id="column-mirror_pinky" d="M 499.50,100.91 V 199.91" style="stroke:#52b413;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none" />
+  <text id="column-label-mirror_pinky" x="499.50" y="221.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#52b413;text-anchor:middle">P14</text>
+  <path id="column-mirror_ring" d="M 442.50,85.91 V 199.91" style="stroke:#52b413;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none" />
+  <text id="column-label-mirror_ring" x="442.50" y="221.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#52b413;text-anchor:middle">P15</text>
+  <path id="column-mirror_index" d="M 385.50,79.91 V 199.91" style="stroke:#52b413;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none" />
+  <text id="column-label-mirror_index" x="385.50" y="221.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#52b413;text-anchor:middle">P18</text>
+  <path id="row-bottom" d="M 58.50,157.91 L 100.50,157.91 L 157.50,142.91 L 214.50,136.91" style="stroke:#0589de;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none;stroke-linejoin:round" />
+  <text id="row-label-bottom" x="52.50" y="157.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#0589de;text-anchor:end;dominant-baseline:central">P16</text>
+  <path id="row-home" d="M 58.50,100.91 L 100.50,100.91 L 157.50,85.91 L 214.50,79.91" style="stroke:#0589de;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none;stroke-linejoin:round" />
+  <text id="row-label-home" x="52.50" y="100.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#0589de;text-anchor:end;dominant-baseline:central">P10</text>
+  <path id="row-mirror_bottom" d="M 385.50,136.91 L 442.50,142.91 L 499.50,157.91 L 541.50,157.91" style="stroke:#0589de;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none;stroke-linejoin:round" />
+  <text id="row-label-mirror_bottom" x="547.50" y="157.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#0589de;text-anchor:start;dominant-baseline:central">P16</text>
+  <path id="row-mirror_home" d="M 385.50,79.91 L 442.50,85.91 L 499.50,100.91 L 541.50,100.91" style="stroke:#0589de;stroke-width:2.4;stroke-dasharray:7,4;stroke-linecap:butt;fill:none;stroke-linejoin:round" />
+  <text id="row-label-mirror_home" x="547.50" y="100.91" style="font-size:18.0px;font-family:'DejaVu Sans',sans-serif;fill:#0589de;text-anchor:start;dominant-baseline:central">P10</text>
+</svg>

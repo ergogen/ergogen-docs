@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ergogen docs figure: units_triangles (exported to docs/assets/units_triangles.png at 600x320).
+  Drawn to scale from real solver calls on Ergogen v4.3.0:
+    left:  triangle_sss(3, 4, 5)    = 36.86989764584401 degrees (opposite_side 3, side 4, other_side 5), 47.5 px per unit
+    right: triangle_asa(30, 10, 60) = 4.999999999999999 (opposite_angle 30, side 10, other_angle 60), 19 px per unit
+  Inputs black, result red #ff2626, construction lines grey #b5b5b5.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" font-family="'DejaVu Sans', sans-serif" fill="#000000">
+  <rect id="background" x="0" y="0" width="600" height="320" fill="#ffffff"/>
+
+  <g id="triangle_sss">
+    <text x="150" y="36" font-size="22" text-anchor="middle">triangle_sss</text>
+    <!-- side from (95,270) up to (95,80), opposite_side across the top, other_side back down -->
+    <polygon id="sss_inputs" points="95,270 95,80 237.5,80" fill="none" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+    <path id="sss_result_angle" d="M 95,214 A 56,56 0 0 1 128.6,225.2" fill="none" stroke="#ff2626" stroke-width="3"/>
+    <text x="83" y="181" font-size="18" text-anchor="end">side</text>
+    <text x="166.25" y="68" font-size="18" text-anchor="middle">opposite_side</text>
+    <text x="182.25" y="197" font-size="18">other_side</text>
+  </g>
+
+  <g id="triangle_asa">
+    <text x="455" y="36" font-size="22" text-anchor="middle">triangle_asa</text>
+    <line x1="435" y1="270" x2="517.27" y2="127.5" stroke="#b5b5b5" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="435" y1="270" x2="435" y2="80" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
+    <g id="asa_input_angles" fill="none" stroke="#000000" stroke-width="2">
+      <path d="M 435,214 A 56,56 0 0 1 463,221.5"/>
+      <path d="M 435,110 A 30,30 0 0 0 460.98,95"/>
+    </g>
+    <line x1="435" y1="80" x2="517.27" y2="127.5" stroke="#ff2626" stroke-width="3" stroke-linecap="round"/>
+    <text x="423" y="181" font-size="18" text-anchor="end">side</text>
+    <text x="435" y="300" font-size="18" text-anchor="middle">opposite_angle</text>
+    <text x="435" y="68" font-size="18" text-anchor="middle">other_angle</text>
+  </g>
+</svg>

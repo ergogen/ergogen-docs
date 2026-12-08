@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="390" viewBox="0 0 600 390">
+  <!--
+    Outlines example "Shapes": a rectangle with `corner`, a rectangle with `bevel`, a circle and a polygon.
+    Key style, scale and fonts follow helpers/outlines_filter_tags.svg (the filter figure template).
+    Traced from Ergogen v4.3.0 output (run with -d) for the shared filter base points plus:
+      outlines:
+        shapes:
+          - {what: rectangle, where: matrix_pinky_home, size: [18, 14], corner: 2}
+          - {what: rectangle, where: matrix_ring_home, size: 16, bevel: 3}
+          - {what: circle, where: matrix_index_home, radius: 7}
+          - what: polygon
+            where: matrix_pinky_bottom
+            points: [{shift: [-7, -7]}, {shift: [14, 0]}, {shift: [-7, 14]}]
+    Points from points/points.yaml (x, y, r in Ergogen coordinates, y-up):
+      matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
+      matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
+      matrix_index_bottom [38, 7, 0]   matrix_index_home [38, 26, 0]
+      thumbs_tucky        [38, -16, 0] thumbs_reachy     [59, -16, -15]
+    Keys are the 18 x 18 mm squares of points/demo.svg.
+    Shapes, from outlines/shapes.svg, relative to their point:
+      rectangle, corner: 2  x -9..9, y -7..7, corner radius 2
+      rectangle, bevel: 3   octagon (+-5, +-8), (+-8, +-5)
+      circle, radius: 7     center [0, 0], radius 7
+      polygon               corners [-7, -7], [7, -7], [0, 7], in chain order; each corner is labeled
+                            with the shift that reaches it from the point before (the key's point,
+                            then the previous corner): [-7, -7], [14, 0], [-7, 14]
+
+    Panel: "keys" and "shapes" are drawn at 5 px per mm with the Ergogen origin
+    (matrix_pinky_bottom) at (158, 225): px = 158 + 5x, py = 225 - 5y.
+    Ergogen rotations are counterclockwise, so r = -15 becomes rotate(15) in SVG.
+    Keys span px 113..508 and py 50..360, and the labels reach up to py 31.
+    The labels name only the option each shape shows (corner, bevel, radius), since the shapes
+    themselves are obvious; "polygon" stays under the triangle.
+    Shift labels (12 px DejaVu Sans): [-7, -7] ends 5 px left of the pinky key's left edge, and
+    [14, 0] starts 6 px right of its right edge, 10 px below the ring key. [-7, 14] sits left
+    of the key, 10 px below the pinky home key, with a black arrow to the triangle's top corner.
+    Export at 600 x 390 with headless Chrome.
+  -->
+  <defs>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <style>
+      .key rect { fill: none; stroke: #b5b5b5; stroke-width: 1; }
+      .shape { fill: none; stroke: #000000; stroke-width: 1.6; }
+      .label { font-family: sans-serif; font-size: 14px; fill: #000000; text-anchor: middle; }
+      .shift { font-family: sans-serif; font-size: 12px; fill: #000000; }
+      .arrow { fill: none; stroke: #000000; stroke-width: 1.2; }
+      .arrow-head { fill: #000000; stroke: none; }
+    </style>
+  </defs>
+  <rect id="background" width="600" height="390" fill="#ffffff" />
+  <g id="panel" transform="translate(158, 225)">
+    <g id="keys">
+      <g id="matrix_pinky_bottom" class="key" transform="translate(0, 0)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+      <g id="matrix_pinky_home" class="key" transform="translate(0, -95)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+      <g id="matrix_ring_bottom" class="key" transform="translate(95, -25)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+      <g id="matrix_ring_home" class="key" transform="translate(95, -120)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+      <g id="matrix_index_bottom" class="key" transform="translate(190, -35)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+      <g id="matrix_index_home" class="key" transform="translate(190, -130)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+      <g id="thumbs_tucky" class="key" transform="translate(190, 80)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+      <g id="thumbs_reachy" class="key" transform="translate(295, 80) rotate(15)">
+        <rect x="-45" y="-45" width="90" height="90" />
+        <use xlink:href="#point" />
+      </g>
+    </g>
+    <g id="shapes">
+      <g id="rectangle_corner" transform="translate(0, -95)">
+        <rect class="shape" x="-45" y="-35" width="90" height="70" rx="10" ry="10" />
+        <text class="label" y="-53">corner: 2</text>
+      </g>
+      <g id="rectangle_bevel" transform="translate(95, -120)">
+        <polygon class="shape" points="-25,-40 25,-40 40,-25 40,25 25,40 -25,40 -40,25 -40,-25" />
+        <text class="label" y="-53">bevel: 3</text>
+      </g>
+      <g id="circle" transform="translate(190, -130)">
+        <circle class="shape" cx="0" cy="0" r="35" />
+        <text class="label" y="-53">radius: 7</text>
+      </g>
+      <g id="polygon" transform="translate(0, 0)">
+        <polygon class="shape" points="-35,35 35,35 0,-35" />
+        <text class="shift" x="-50" y="39.5" text-anchor="end">[-7, -7]</text>
+        <text class="shift" x="51" y="39.5" text-anchor="start">[14, 0]</text>
+        <text class="shift" x="-56" y="-30.5" text-anchor="end">[-7, 14]</text>
+        <line class="arrow" x1="-51" y1="-35" x2="-12" y2="-35" />
+        <path class="arrow-head" d="M -5 -35 L -13 -38.5 L -13 -31.5 Z" />
+        <text class="label" y="64">polygon</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Post-adjustment zones" example in docs/points.md, exported to docs/assets/points_post_adjust.png.
+     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, at 4.6 px per mm
+     so both halves fit the 600 px width. Line weights, markers and labels match the
+     layout_*.png figures: each marker's ring and tick share one color, and arrows are black.
+     Coordinates were computed from those numbers with a script. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="356" viewBox="0 0 600 356">
+  <rect id="frame" x="0" y="0" width="600" height="356" style="fill:#ffffff;stroke:none" />
+  <rect id="key-matrix_outer_bottom" x="45.37" y="123.79" width="82.80" height="82.80" transform="rotate(20.00 86.77 165.19)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_outer_top" x="75.26" y="41.66" width="82.80" height="82.80" transform="rotate(20.00 116.66 83.06)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_inner_bottom" x="127.50" y="153.68" width="82.80" height="82.80" transform="rotate(20.00 168.90 195.08)" style="fill:none;stroke:#52b413;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-matrix_inner_top" x="157.39" y="71.56" width="82.80" height="82.80" transform="rotate(20.00 198.79 112.96)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_outer_bottom" x="471.83" y="123.79" width="82.80" height="82.80" transform="rotate(-20.00 513.23 165.19)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_outer_top" x="441.94" y="41.66" width="82.80" height="82.80" transform="rotate(-20.00 483.34 83.06)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_inner_bottom" x="389.70" y="153.68" width="82.80" height="82.80" transform="rotate(-20.00 431.10 195.08)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-mirror_matrix_inner_top" x="359.81" y="71.56" width="82.80" height="82.80" transform="rotate(-20.00 401.21 112.96)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="key-center" x="258.60" y="241.08" width="82.80" height="82.80" transform="rotate(0.00 300.00 282.48)" style="fill:none;stroke:#ff2626;stroke-width:2.91;stroke-linecap:round" />
+  <path id="guide-average" d="M 168.90,195.08 H 431.10" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt" />
+  <path id="arrow-shift" d="M 300.00,215.26 V 253.31" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="arrow-shift-head" d="M 291.97,243.74 L 300.00,253.31 L 308.03,243.74" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <g id="point-matrix_inner_bottom" transform="rotate(20.00 168.90 195.08)"><circle cx="168.90" cy="195.08" r="14.00" style="fill:#ffffff;stroke:#52b413;stroke-width:4.36" /><rect x="165.85" y="172.91" width="6.09" height="16.54" style="fill:#52b413;stroke:none" /></g>
+  <g id="point-mirror_matrix_inner_bottom" transform="rotate(-20.00 431.10 195.08)"><circle cx="431.10" cy="195.08" r="14.00" style="fill:#ffffff;stroke:#0589de;stroke-width:4.36" /><rect x="428.06" y="172.91" width="6.09" height="16.54" style="fill:#0589de;stroke:none" /></g>
+  <g id="point-average" transform="rotate(-0.00 300.00 195.08)"><circle cx="300.00" cy="195.08" r="14.00" style="fill:#ffffff;stroke:#808080;stroke-width:4.36" /><rect x="296.95" y="172.91" width="6.09" height="16.54" style="fill:#808080;stroke:none" /></g>
+  <g id="point-center" transform="rotate(0.00 300.00 282.48)"><circle cx="300.00" cy="282.48" r="14.00" style="fill:#ffffff;stroke:#ff2626;stroke-width:4.36" /><rect x="296.95" y="260.31" width="6.09" height="16.54" style="fill:#ff2626;stroke:none" /></g>
+  <text id="label-average" x="34.00" y="302.00" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">Average</text>
+  <path id="arrow-average" d="M 214.00,284.00 C 228.00,250.00 246.00,222.00 282.00,208.08" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="arrow-average-head" d="M 275.97,219.03 L 282.00,208.08 L 270.17,204.04" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="label-shift" x="566.00" y="302.00" style="font-size:41.02px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:end">Shift</text>
+  <path id="arrow-shift-label" d="M 462.00,289.00 C 420.00,250.00 370.00,230.00 313.00,230.00" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="arrow-shift-label-head" d="M 322.58,221.97 L 313.00,230.00 L 322.58,238.03" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+</svg>
