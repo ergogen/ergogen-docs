@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="580" viewBox="0 0 600 580">
+  <!--
+    Outlines example "Boolean operations": one bound block of keys combined four ways.
+    Traced from Ergogen v4.3.0 output (run with -d) for the shared outlines base points
+    (matrix zone of pinky/ring/index x bottom/home with ring.key.stagger 5 and index.key.stagger 2,
+    thumbs zone anchored at matrix_index_bottom shifted [0, -u - 4], reachy.key.spread 21 and reachy.key.splay -15), and:
+      outlines:
+        _keys:     [{what: rectangle, where: /matrix_/, size: 18, bound: true}]
+        add:       [_keys, {what: circle, where: matrix_ring_home, radius: 16}]
+        subtract:  [_keys, {what: circle, where: matrix_ring_home, radius: 6, operation: subtract}]
+        intersect: [_keys, {what: circle, where: matrix_ring_home, radius: 24, operation: intersect}]
+        stack:     [_keys, {what: rectangle, where: /matrix_/, size: 14, operation: stack}]
+    Points from points/points.yaml (x, y in Ergogen coordinates, y-up, all r = 0):
+      matrix_pinky_bottom [0, 0]    matrix_pinky_home [0, 19]
+      matrix_ring_bottom  [19, 5]   matrix_ring_home  [19, 24]
+      matrix_index_bottom [38, 7]   matrix_index_home [38, 26]
+    The thumb keys are not matched by /matrix_/, so they are not drawn.
+    Geometry from outlines/<name>.svg, written here in Ergogen millimeters with y negated:
+      _keys      56 x 44 mm, corners (-9, 9) (-9, -28) (10, -28) (10, -33) (29, -33) (29, -35)
+                 (47, -35) (47, 2) (28, 2) (28, 4) (9, 4) (9, 9)
+      add        56 x 49 mm, the r = 16 circle at matrix_ring_home meets the block at
+                 (3.508, -28) and (30.619, -35)
+      subtract   56 x 44 mm, the block with a r = 6 hole at matrix_ring_home
+      intersect  48 x 35 mm, the r = 24 circle at matrix_ring_home cut by the block's top edge,
+                 which it meets at (-4.664, -28) and (40.331, -35)
+      stack      56 x 44 mm, the block plus six separate 14 x 14 mm squares on the matrix points
+
+    Colors: first operand (_keys) gray #b5b5b5, second operand blue #0589de, result black 1.6 px
+    with a pale gray #f0f0f0 fill, drawn last so its edges stay black. Where the result runs
+    along an operand (the whole of subtract and stack), the black edge covers it.
+
+    Drawing units: each panel's "shapes" group is in millimeters, y-down (SVG y = -Ergogen y),
+    scaled 4 px per mm with the Ergogen origin (matrix_pinky_bottom) at panel px (74, 210).
+    Strokes use non-scaling-stroke, so their widths are in px.
+    The common frame is x -9..47 and y -48..9 (the top of the intersect circle to the bottom of
+    the block), which is panel px 38..262 and 18..246 in every panel.
+    Panels are 300 x 290 px at (0, 0), (300, 0), (0, 290) and (300, 290), captions at y = 274.
+    Export at 600 x 580 with headless Chrome.
+  -->
+  <defs>
+    <style>
+      .first { fill: none; stroke: #b5b5b5; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .second { fill: none; stroke: #0589de; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .fill { fill: #f0f0f0; fill-rule: evenodd; stroke: none; }
+      .result { fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .caption { font-family: sans-serif; font-size: 16px; fill: #000000; text-anchor: middle; }
+    </style>
+    <path id="keys" d="M -9 9 L -9 -28 L 10 -28 L 10 -33 L 29 -33 L 29 -35 L 47 -35 L 47 2 L 28 2 L 28 4 L 9 4 L 9 9 Z" vector-effect="non-scaling-stroke" />
+    <g id="squares">
+      <rect x="-7" y="-7" width="14" height="14" vector-effect="non-scaling-stroke" /><!-- matrix_pinky_bottom -->
+      <rect x="-7" y="-26" width="14" height="14" vector-effect="non-scaling-stroke" /><!-- matrix_pinky_home -->
+      <rect x="12" y="-12" width="14" height="14" vector-effect="non-scaling-stroke" /><!-- matrix_ring_bottom -->
+      <rect x="12" y="-31" width="14" height="14" vector-effect="non-scaling-stroke" /><!-- matrix_ring_home -->
+      <rect x="31" y="-14" width="14" height="14" vector-effect="non-scaling-stroke" /><!-- matrix_index_bottom -->
+      <rect x="31" y="-33" width="14" height="14" vector-effect="non-scaling-stroke" /><!-- matrix_index_home -->
+    </g>
+  </defs>
+  <rect id="background" width="600" height="580" fill="#ffffff" />
+
+  <g id="panel_add">
+    <g id="shapes_add" transform="translate(74, 210) scale(4)">
+      <path class="fill" d="M -9 9 L -9 -28 L 3.508 -28 A 16 16 0 0 1 30.619 -35 L 47 -35 L 47 2 L 28 2 L 28 4 L 9 4 L 9 9 Z" />
+      <use xlink:href="#keys" class="first" />
+      <circle class="second" cx="19" cy="-24" r="16" />
+      <path class="result" d="M -9 9 L -9 -28 L 3.508 -28 A 16 16 0 0 1 30.619 -35 L 47 -35 L 47 2 L 28 2 L 28 4 L 9 4 L 9 9 Z" />
+    </g>
+    <text class="caption" x="150" y="274">add</text>
+  </g>
+
+  <g id="panel_subtract" transform="translate(300, 0)">
+    <g id="shapes_subtract" transform="translate(74, 210) scale(4)">
+      <path class="fill" d="M -9 9 L -9 -28 L 10 -28 L 10 -33 L 29 -33 L 29 -35 L 47 -35 L 47 2 L 28 2 L 28 4 L 9 4 L 9 9 Z M 13 -24 A 6 6 0 0 1 25 -24 A 6 6 0 0 1 13 -24 Z" />
+      <use xlink:href="#keys" class="first" />
+      <circle class="second" cx="19" cy="-24" r="6" />
+      <use xlink:href="#keys" class="result" />
+      <circle class="result" cx="19" cy="-24" r="6" />
+    </g>
+    <text class="caption" x="150" y="274">subtract</text>
+  </g>
+
+  <g id="panel_intersect" transform="translate(0, 290)">
+    <g id="shapes_intersect" transform="translate(74, 210) scale(4)">
+      <path class="fill" d="M -4.664 -28 L 10 -28 L 10 -33 L 29 -33 L 29 -35 L 40.331 -35 A 24 24 0 1 1 -4.664 -28 Z" />
+      <use xlink:href="#keys" class="first" />
+      <circle class="second" cx="19" cy="-24" r="24" />
+      <path class="result" d="M -4.664 -28 L 10 -28 L 10 -33 L 29 -33 L 29 -35 L 40.331 -35 A 24 24 0 1 1 -4.664 -28 Z" />
+    </g>
+    <text class="caption" x="150" y="274">intersect</text>
+  </g>
+
+  <g id="panel_stack" transform="translate(300, 290)">
+    <g id="shapes_stack" transform="translate(74, 210) scale(4)">
+      <use xlink:href="#keys" class="fill" />
+      <use xlink:href="#keys" class="first" />
+      <use xlink:href="#squares" class="second" />
+      <use xlink:href="#keys" class="result" />
+      <use xlink:href="#squares" class="result" />
+    </g>
+    <text class="caption" x="150" y="274">stack</text>
+  </g>
+</svg>

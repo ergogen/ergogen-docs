@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Basic anchor example (docs/points.md, "Basic").
+  Exported to docs/assets/anchor_basic.png at 680x388.
+  Each panel is a group centered on Ergogen [0, 0]. The circle is the unit circle,
+  so 1 mm = 79 px in both X and Y. Markers: ring plus tick, tick = +Y heading.
+  Red marks what the step changed: the ring for a move, the tick for a turn.
+  Steps (Ergogen v4.3.0): [0, 0, 0deg], [0, 0, 45deg], [0.707, 0.707, 45deg],
+  [0.707, 0.707, 180deg].
+-->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="680" height="388" viewBox="0 0 680 388">
+  <rect id="frame" x="0" y="0" width="680" height="388" fill="#ffffff" />
+  <g id="panel-0" transform="translate(246,100)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p0-point" transform="translate(0,0) rotate(0)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#000000" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#000000" />
+      </g>
+      <text x="-101" y="9.561" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">0. Start</text>
+  </g>
+  <g id="panel-1" transform="translate(434,100)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p1-point" transform="translate(0,0) rotate(-45)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#000000" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#ff2626" />
+      </g>
+      <text x="101" y="9.561" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">1. Orient</text>
+  </g>
+  <g id="panel-2" transform="translate(246,288)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p2-point" transform="translate(55.861,-55.861) rotate(-45)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#ff2626" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#000000" />
+      </g>
+      <text x="-101" y="9.561" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">2. Shift</text>
+  </g>
+  <g id="panel-3" transform="translate(434,288)">
+      <g fill="none" stroke="#b5b5b5" stroke-width="1.938">
+        <circle r="79" />
+        <path d="M -79,-79 H 79 V 79 H -79 Z M -79,0 H 79 M 0,-79 V 79 M -79,79 L 79,-79 M -79,-79 L 79,79" />
+      </g>
+      <g id="p3-point" transform="translate(55.861,-55.861) rotate(-180)" fill="none" stroke-width="3.101">
+        <circle r="9.946" stroke="#000000" />
+        <rect x="-0.614" y="-14.206" width="1.228" height="8.655" stroke="#ff2626" />
+      </g>
+      <text x="101" y="9.561" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="26.23" fill="#000000">3. Rotate</text>
+  </g>
+</svg>

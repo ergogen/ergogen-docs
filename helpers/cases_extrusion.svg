@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="215" viewBox="0 0 600 215">
+  <!-- Source of docs/assets/cases_extrusion.png (export at 600x215).
+       Traced from Ergogen v4.3.0 output: a 3 x 2 matrix with ring stagger 5 and index stagger 2,
+       "board" = an 18 mm rectangle on every key with bound: true, case "plate" = board extruded 1.6.
+       Board corners in engine mm (cases/plate.jscad): (-9,-9) (9,-9) (9,-4) (28,-4) (28,-2) (47,-2)
+       (47,35) (29,35) (29,33) (10,33) (10,28) (-9,28).
+       Projection, engine mm to px: sx = ox + 2.8*0.866*(x + y), sy = 104.3 + 2.8*0.5*(x - y) - 2.8*z,
+       with ox = 63.6 for panel 1 and 365.7 for panel 2. -->
+  <rect id="background" x="0" y="0" width="600" height="215" fill="#ffffff"/>
+  <!-- 1. The board outline, flat on z = 0 -->
+  <g id="panel-1">
+    <text x="141.2" y="30" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">1. Outline</text>
+    <path d="M19.95,104.3 L63.6,129.5 L75.72,122.5 L121.8,149.1 L126.64,146.3 L172.72,172.9 L262.43,121.1 L218.79,95.9 L213.94,98.7 L167.87,72.1 L155.74,79.1 L109.67,52.5 Z" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <!-- 2. The board outline extruded by 1.6: front and right side walls, top face, silhouette and wall edges -->
+  <g id="panel-2">
+    <text x="443.3" y="30" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">2. Extrude</text>
+    <path d="M322.05,99.82 L365.7,125.02 L377.82,118.02 L423.9,144.62 L428.74,141.82 L474.82,168.42 L564.53,116.62 L564.53,121.1 L474.82,172.9 L428.74,146.3 L423.9,149.1 L377.82,122.5 L365.7,129.5 L322.05,104.3 Z" fill="#e6e6e6" stroke="none"/>
+    <path d="M322.05,99.82 L365.7,125.02 L377.82,118.02 L423.9,144.62 L428.74,141.82 L474.82,168.42 L564.53,116.62 L520.89,91.42 L516.04,94.22 L469.97,67.62 L457.84,74.62 L411.77,48.02 Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M322.05,99.82 L322.05,104.3 L365.7,129.5 L377.82,122.5 L423.9,149.1 L428.74,146.3 L474.82,172.9 L564.53,121.1 L564.53,116.62 M365.7,129.5 L365.7,125.02 M377.82,122.5 L377.82,118.02 M423.9,149.1 L423.9,144.62 M428.74,146.3 L428.74,141.82 M474.82,172.9 L474.82,168.42" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Dimension at the front right corner (47, -2): extension lines along +x, from z = 0 to z = 1.6 -->
+    <path d="M476.76,169.54 L498.09,181.86" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt"/>
+    <path d="M476.76,174.02 L498.09,186.34" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt"/>
+    <path d="M494.21,166.62 L494.21,173.62" fill="none" stroke="#000000" stroke-width="1"/>
+    <path d="M494.21,190.1 L494.21,197.1" fill="none" stroke="#000000" stroke-width="1"/>
+    <path d="M494.21,179.62 L494.21,184.1" fill="none" stroke="#000000" stroke-width="1"/>
+    <path d="M494.21,179.62 L490.71,172.62 L497.71,172.62 Z" fill="#000000" stroke="none"/>
+    <path d="M494.21,184.1 L497.71,191.1 L490.71,191.1 Z" fill="#000000" stroke="none"/>
+    <text x="500.21" y="186.36" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">extrude: 1.6</text>
+  </g>
+  <g id="arrows">
+    <path d="M271.9,112 L306.6,112" fill="none" stroke="#000000" stroke-width="1.5"/>
+    <path d="M312.6,112 L303.6,116.5 L303.6,107.5 Z" fill="#000000" stroke="none"/>
+  </g>
+</svg>

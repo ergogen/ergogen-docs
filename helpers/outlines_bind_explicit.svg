@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="480" viewBox="0 0 600 480">
+  <!--
+    Explicit bind: two keys 30 mm apart joined three ways.
+    Traced from Ergogen v4.3.0 output (run with -d) for this config:
+      points.zones:
+        a: {key.bind: [0, 8, 0, 0]}
+        b: {anchor.shift: [30, 0], key.bind: [0, 0, 0, 8]}
+      outlines:
+        separate: [{what: rectangle, where: true, size: 14}]
+        larger_tiles: [{what: rectangle, where: true, size: 30}]
+        bound: [{what: rectangle, where: true, size: 14, bound: true}]
+    Points from points/points.yaml: a at [0, 0], b at [30, 0], both at 0°.
+    Outlines from outlines/<name>.yaml: separate = [-7, 7] and [23, 37] by [-7, 7];
+    larger_tiles = [-15, 45] by [-15, 15]; bound = [-7, 37] by [-7, 7].
+    Panel 3 draws only the part of each binding rectangle outside its key square
+    (Ergogen builds it from the point out to the square's edge plus the bind value),
+    filled pale red under the finished black outline.
+    Scale 6 px per mm, same horizontal framing in all panels:
+    px = 49 + 6 * (x + 15), py = panel centre - 6 * y, with (x, y) in Ergogen
+    coordinates (y-up). Panel centres at py = 68, 240 and 412.
+    Export at 600 x 480 with headless Chrome.
+  -->
+  <defs>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#ff2626" />
+    </marker>
+  </defs>
+  <rect id="background" width="600" height="480" fill="#ffffff" />
+  <g id="labels" font-family="sans-serif" font-size="18" fill="#000000">
+    <text x="441" y="74">1. Separate</text>
+    <text x="441" y="246">2. Larger tiles</text>
+    <text x="441" y="418">3. Bound</text>
+  </g>
+  <g id="panel-1-separate">
+    <g id="outline-1" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter">
+      <path d="M 97 26 L 181 26 L 181 110 L 97 110 Z" />
+      <path d="M 277 26 L 361 26 L 361 110 L 277 110 Z" />
+    </g>
+    <use xlink:href="#point" x="139" y="68" />
+    <use xlink:href="#point" x="319" y="68" />
+  </g>
+  <g id="panel-2-larger-tiles">
+    <path id="wasted-margin" d="M 49 150 L 409 150 L 409 330 L 49 330 Z M 97 198 L 97 282 L 361 282 L 361 198 Z" fill="#ffe3e3" fill-rule="evenodd" stroke="none" />
+    <g id="construction-2" fill="none" stroke="#b5b5b5" stroke-width="1">
+      <path d="M 229 150 L 229 330" />
+      <path d="M 97 198 L 181 198 L 181 282 L 97 282 Z" />
+      <path d="M 277 198 L 361 198 L 361 282 L 277 282 Z" />
+    </g>
+    <path id="outline-2" d="M 49 150 L 409 150 L 409 330 L 49 330 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <use xlink:href="#point" x="139" y="240" />
+    <use xlink:href="#point" x="319" y="240" />
+  </g>
+  <g id="panel-3-bound">
+    <g id="construction-3" fill="none" stroke="#b5b5b5" stroke-width="1">
+      <path d="M 97 370 L 181 370 L 181 454 L 97 454 Z" />
+      <path d="M 277 370 L 361 370 L 361 454 L 277 454 Z" />
+    </g>
+    <g id="binding" fill="#ffe3e3" stroke="#ff2626" stroke-width="1.6" stroke-linejoin="miter">
+      <path d="M 181 370 L 229 370 L 229 454 L 181 454 Z" />
+      <path d="M 229 370 L 277 370 L 277 454 L 229 454 Z" />
+    </g>
+    <path id="outline-3" d="M 97 370 L 361 370 L 361 454 L 97 454 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <g id="reach" stroke="#ff2626" stroke-width="1.6" fill="none" marker-end="url(#arrowhead)">
+      <path d="M 185 418 L 224 418" />
+      <path d="M 273 418 L 234 418" />
+    </g>
+    <g id="reach-labels" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#ff2626">
+      <text x="205" y="408">8</text>
+      <text x="253" y="408">8</text>
+    </g>
+    <use xlink:href="#point" x="139" y="412" />
+    <use xlink:href="#point" x="319" y="412" />
+  </g>
+</svg>

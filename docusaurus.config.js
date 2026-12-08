@@ -1,19 +1,25 @@
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const {existsSync} = require('node:fs');
+const path = require('node:path');
+const {themes} = require('prism-react-renderer');
 
 // With JSDoc @type annotations, IDEs can provide config autocompletion
-/** @type {import('@docusaurus/types').DocusaurusConfig} */
+/** @type {import('@docusaurus/types').Config} */
 (module.exports = {
   title: 'Ergogen docs',
   tagline: 'Ergonomic keyboard layout generator',
   url: process.env.SITE_URL ?? 'https://ergogen.github.io',
   baseUrl: process.env.BASE_URL ?? '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   favicon: 'img/ergogen.png',
   organizationName: 'ergogen',
   projectName: 'ergogen-docs',
 
+  plugins: [require.resolve('./plugins/empty-indexes')],
   presets: [
     [
       '@docusaurus/preset-classic',
@@ -22,9 +28,11 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
           routeBasePath: '/',
+          breadcrumbs: false,
           // Please change this to your repo.
           editUrl: 'https://github.com/ergogen/ergogen-docs/edit/main/',
         },
+        blog: existsSync(path.join(__dirname, 'blog')) ? {} : false,
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
@@ -81,8 +89,8 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
         copyright: `Copyright © ${new Date().getFullYear()} Ergogen. Built with Docusaurus.`,
       },
       prism: {
-        theme: lightCodeTheme,
-        darkTheme: darkCodeTheme,
+        theme: themes.github,
+        darkTheme: themes.dracula,
         defaultLanguage: 'yaml'
       },
     }),

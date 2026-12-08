@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- "Zone-level adjustment" example in docs/points.md, exported to docs/assets/points_zone_adjust.png.
+     Traced from Ergogen v4.3.0 output (points/points.yaml) for that config, and for the same
+     config without mirror (panel 2) and without rotate and mirror (panel 1), at 4.5 px per mm.
+     Coordinates were computed from those numbers with a script, not placed by eye.
+     Panel 2 draws the upright zone as light gray outlines (#cccccc), without markers,
+     underneath the rotated keys. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="889" viewBox="0 0 600 889">
+  <rect id="frame" x="0" y="0" width="600" height="889" style="fill:#ffffff;stroke:none" />
+  <text id="p1-title" x="39.50" y="37.00" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">1. Zone as built</text>
+  <text id="p2-title" x="39.50" y="272.00" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">2. Zone rotate</text>
+  <text id="p3-title" x="39.50" y="600.11" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">3. Zone mirror</text>
+  <rect id="p1-key-matrix_outer_bottom" x="50.91" y="138.50" width="81.00" height="81.00" transform="rotate(0.00 91.41 179.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p1-key-matrix_outer_top" x="50.91" y="53.00" width="81.00" height="81.00" transform="rotate(0.00 91.41 93.50)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p1-key-matrix_inner_bottom" x="136.41" y="138.50" width="81.00" height="81.00" transform="rotate(0.00 176.91 179.00)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p1-key-matrix_inner_top" x="136.41" y="53.00" width="81.00" height="81.00" transform="rotate(0.00 176.91 93.50)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <g id="p1-point-matrix_outer_bottom" transform="rotate(0.00 91.41 179.00)"><circle cx="91.41" cy="179.00" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="88.36" y="156.83" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p1-point-matrix_outer_top" transform="rotate(0.00 91.41 93.50)"><circle cx="91.41" cy="93.50" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="88.36" y="71.33" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p1-point-matrix_inner_bottom" transform="rotate(0.00 176.91 179.00)"><circle cx="176.91" cy="179.00" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="173.86" y="156.83" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p1-point-matrix_inner_top" transform="rotate(0.00 176.91 93.50)"><circle cx="176.91" cy="93.50" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="173.86" y="71.33" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <rect id="p2-before-key-matrix_outer_bottom" x="50.91" y="379.75" width="81.00" height="81.00" transform="rotate(0.00 91.41 420.25)" style="fill:none;stroke:#cccccc;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p2-before-key-matrix_outer_top" x="50.91" y="294.25" width="81.00" height="81.00" transform="rotate(0.00 91.41 334.75)" style="fill:none;stroke:#cccccc;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p2-before-key-matrix_inner_bottom" x="136.41" y="379.75" width="81.00" height="81.00" transform="rotate(0.00 176.91 420.25)" style="fill:none;stroke:#cccccc;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p2-before-key-matrix_inner_top" x="136.41" y="294.25" width="81.00" height="81.00" transform="rotate(0.00 176.91 334.75)" style="fill:none;stroke:#cccccc;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p2-key-matrix_outer_bottom" x="50.91" y="379.75" width="81.00" height="81.00" transform="rotate(20.00 91.41 420.25)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p2-key-matrix_outer_top" x="80.15" y="299.41" width="81.00" height="81.00" transform="rotate(20.00 120.65 339.91)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p2-key-matrix_inner_bottom" x="131.25" y="409.00" width="81.00" height="81.00" transform="rotate(20.00 171.75 449.50)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p2-key-matrix_inner_top" x="160.49" y="328.65" width="81.00" height="81.00" transform="rotate(20.00 200.99 369.15)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <path id="p2-arc-rotate" d="M 253.41,420.25 A 162.00,162.00 0 0 1 243.64,475.66" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="p2-arc-rotate-head" d="M 254.89,469.16 L 243.64,475.66 L 239.19,463.44" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <text id="p2-label-rotate" x="265.13" y="460.87" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">−20°</text>
+  <g id="p2-point-matrix_outer_bottom" transform="rotate(20.00 91.41 420.25)"><circle cx="91.41" cy="420.25" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="88.36" y="398.08" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p2-point-matrix_outer_top" transform="rotate(20.00 120.65 339.91)"><circle cx="120.65" cy="339.91" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="117.60" y="317.74" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p2-point-matrix_inner_bottom" transform="rotate(20.00 171.75 449.50)"><circle cx="171.75" cy="449.50" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="168.70" y="427.33" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p2-point-matrix_inner_top" transform="rotate(20.00 200.99 369.15)"><circle cx="200.99" cy="369.15" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="197.95" y="346.98" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <circle id="p2-origin" cx="91.41" cy="420.25" r="34.00" style="fill:none;stroke:#52b413;stroke-width:4.36" />
+  <text id="p2-label-origin" x="82.41" y="544.11" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">[0, 0]</text>
+  <path id="p2-arrow-origin" d="M 76.41,517.74 C 48.00,503.65 43.16,454.03 61.18,441.41" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <path id="p2-arrow-origin-head" d="M 51.20,441.94 L 61.18,441.41 L 57.28,450.62" style="fill:none;stroke:#000000;stroke-width:3.28;stroke-linecap:round;stroke-linejoin:round" />
+  <rect id="p3-key-matrix_outer_bottom" x="50.91" y="708.98" width="81.00" height="81.00" transform="rotate(20.00 91.41 749.48)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p3-key-matrix_outer_top" x="80.15" y="628.64" width="81.00" height="81.00" transform="rotate(20.00 120.65 669.14)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p3-key-matrix_inner_bottom" x="131.25" y="738.23" width="81.00" height="81.00" transform="rotate(20.00 171.75 778.73)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p3-key-matrix_inner_top" x="160.49" y="657.88" width="81.00" height="81.00" transform="rotate(20.00 200.99 698.38)" style="fill:none;stroke:#000000;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p3-key-mirror_matrix_outer_bottom" x="468.09" y="708.98" width="81.00" height="81.00" transform="rotate(-20.00 508.59 749.48)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p3-key-mirror_matrix_outer_top" x="438.85" y="628.64" width="81.00" height="81.00" transform="rotate(-20.00 479.35 669.14)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p3-key-mirror_matrix_inner_bottom" x="387.75" y="738.23" width="81.00" height="81.00" transform="rotate(-20.00 428.25 778.73)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <rect id="p3-key-mirror_matrix_inner_top" x="358.51" y="657.88" width="81.00" height="81.00" transform="rotate(-20.00 399.01 698.38)" style="fill:none;stroke:#0589de;stroke-width:2.91;stroke-linecap:round" />
+  <path id="p3-axis" d="M 300.00,616.11 V 842.34" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt;stroke-linejoin:miter" />
+  <path id="p3-distance" d="M 171.75,778.73 V 842.34 H 428.25 V 778.73" style="fill:none;stroke:#808080;stroke-width:3.28;stroke-dasharray:6.57,3.28;stroke-linecap:butt;stroke-linejoin:miter" />
+  <g id="p3-point-matrix_outer_bottom" transform="rotate(20.00 91.41 749.48)"><circle cx="91.41" cy="749.48" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="88.36" y="727.31" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p3-point-matrix_outer_top" transform="rotate(20.00 120.65 669.14)"><circle cx="120.65" cy="669.14" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="117.60" y="646.97" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p3-point-matrix_inner_bottom" transform="rotate(20.00 171.75 778.73)"><circle cx="171.75" cy="778.73" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="168.70" y="756.56" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p3-point-matrix_inner_top" transform="rotate(20.00 200.99 698.38)"><circle cx="200.99" cy="698.38" r="14.00" style="fill:#ffffff;stroke:#000000;stroke-width:4.36" /><rect x="197.95" y="676.21" width="6.09" height="16.54" style="fill:#000000;stroke:none" /></g>
+  <g id="p3-point-mirror_matrix_outer_bottom" transform="rotate(-20.00 508.59 749.48)"><circle cx="508.59" cy="749.48" r="14.00" style="fill:#ffffff;stroke:#0589de;stroke-width:4.36" /><rect x="505.55" y="727.31" width="6.09" height="16.54" style="fill:#0589de;stroke:none" /></g>
+  <g id="p3-point-mirror_matrix_outer_top" transform="rotate(-20.00 479.35 669.14)"><circle cx="479.35" cy="669.14" r="14.00" style="fill:#ffffff;stroke:#0589de;stroke-width:4.36" /><rect x="476.31" y="646.97" width="6.09" height="16.54" style="fill:#0589de;stroke:none" /></g>
+  <g id="p3-point-mirror_matrix_inner_bottom" transform="rotate(-20.00 428.25 778.73)"><circle cx="428.25" cy="778.73" r="14.00" style="fill:#ffffff;stroke:#0589de;stroke-width:4.36" /><rect x="425.20" y="756.56" width="6.09" height="16.54" style="fill:#0589de;stroke:none" /></g>
+  <g id="p3-point-mirror_matrix_inner_top" transform="rotate(-20.00 399.01 698.38)"><circle cx="399.01" cy="698.38" r="14.00" style="fill:#ffffff;stroke:#0589de;stroke-width:4.36" /><rect x="395.96" y="676.21" width="6.09" height="16.54" style="fill:#0589de;stroke:none" /></g>
+  <text id="p3-label-axis" x="309.00" y="636.36" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:start">Axis</text>
+  <text id="p3-label-distance" x="300.00" y="873.34" style="font-size:27.75px;font-family:'DejaVu Sans',sans-serif;fill:#000000;text-anchor:middle">distance = 3u</text>
+</svg>

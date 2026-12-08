@@ -1613,4 +1613,86 @@
        id="path170275-4"
        sodipodi:nodetypes="cc" />
   </g>
+  <g
+     id="thumbfan_1"
+     inkscape:label="thumbfan_1"
+     transform="translate(238.865,326.0)"
+     inkscape:export-filename="../docs/assets/thumbfan_1.png"
+     inkscape:export-xdpi="147.66258"
+     inkscape:export-ydpi="147.66258">
+    <rect style="fill:#ffffff;stroke:none" width="103.20827" height="80.41436" x="0" y="0" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,35.7466 L 24.0542,35.7466 L 24.0542,20.1977 L 8.5052,20.1977 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,19.3339 L 24.0542,19.3339 L 24.0542,3.7849 L 8.5052,3.7849 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,37.4743 L 40.467,37.4743 L 40.467,21.9253 L 24.918,21.9253 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,21.0615 L 40.467,21.0615 L 40.467,5.5126 L 24.918,5.5126 Z" />
+    <path style="fill:none;stroke:#808080;stroke-width:0.565;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:1.13, 0.565" d="M 32.6925,29.6998 L 26.6457,29.6998 L 26.6457,46.1126" />
+    <g transform="translate(32.6925,29.6998) rotate(-90) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#52b413;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#52b413;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#52b413;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <g transform="translate(26.6457,46.1126) rotate(-90) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:7.05556px;line-height:1;font-family:'DejaVu Sans',sans-serif;letter-spacing:0.264583px;text-anchor:middle;fill:#000000;stroke:none" x="53.6439" y="52.8664">Shift</text>
+    <path style="fill:none;stroke:#000000;stroke-width:0.565;stroke-linecap:round;stroke-linejoin:round" d="M 43.7098,49.9294 Q 30.3205,49.7566 28.0745,40.9456 M 27.6763,42.9055 L 28.0745,40.9456 L 29.3623,42.4758" />
+  </g>
+  <g
+     id="thumbfan_2"
+     inkscape:label="thumbfan_2"
+     transform="translate(381.143,326.0)"
+     inkscape:export-filename="../docs/assets/thumbfan_2.png"
+     inkscape:export-xdpi="147.66258"
+     inkscape:export-ydpi="147.66258">
+    <rect style="fill:#ffffff;stroke:none" width="103.20827" height="80.41436" x="0" y="0" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,35.7466 L 24.0542,35.7466 L 24.0542,20.1977 L 8.5052,20.1977 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,19.3339 L 24.0542,19.3339 L 24.0542,3.7849 L 8.5052,3.7849 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,37.4743 L 40.467,37.4743 L 40.467,21.9253 L 24.918,21.9253 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,21.0615 L 40.467,21.0615 L 40.467,5.5126 L 24.918,5.5126 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 18.8712,53.8871 L 34.4202,53.8871 L 34.4202,38.3381 L 18.8712,38.3381 Z" />
+    <g transform="translate(26.6457,46.1126) rotate(-90) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#ff2626;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#ff2626;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#ff2626;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:7.05556px;line-height:1;font-family:'DejaVu Sans',sans-serif;letter-spacing:0.264583px;text-anchor:middle;fill:#000000;stroke:none" x="72.8209" y="17.4494">Near Key</text>
+  </g>
+  <g
+     id="thumbfan_3"
+     inkscape:label="thumbfan_3"
+     transform="translate(519.165,326.0)"
+     inkscape:export-filename="../docs/assets/thumbfan_3.png"
+     inkscape:export-xdpi="147.66258"
+     inkscape:export-ydpi="147.66258">
+    <rect style="fill:#ffffff;stroke:none" width="103.20827" height="80.41436" x="0" y="0" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,35.7466 L 24.0542,35.7466 L 24.0542,20.1977 L 8.5052,20.1977 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,19.3339 L 24.0542,19.3339 L 24.0542,3.7849 L 8.5052,3.7849 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,37.4743 L 40.467,37.4743 L 40.467,21.9253 L 24.918,21.9253 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,21.0615 L 40.467,21.0615 L 40.467,5.5126 L 24.918,5.5126 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 18.8712,53.8871 L 34.4202,53.8871 L 34.4202,38.3381 L 18.8712,38.3381 Z" />
+    <path style="fill:none;stroke:#808080;stroke-width:0.565;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:1.13, 0.565" d="M 26.6457,46.1126 L 45.0021,46.1126" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#cccccc;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 37.2276,53.8871 L 52.7766,53.8871 L 52.7766,38.3381 L 37.2276,38.3381 Z" />
+    <g transform="translate(26.6457,46.1126) rotate(-90) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <g transform="translate(45.0021,46.1126) rotate(-90) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 36.9495,55.0023 L 50.6785,62.3021 L 57.9782,48.5732 L 44.2493,41.2734 Z" />
+    <g transform="translate(47.4639,51.7878) rotate(-62) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <circle style="fill:none;stroke:#52b413;stroke-width:0.75" cx="34.8521" cy="53.8871" r="1.5" />
+    <path style="fill:none;stroke:#000000;stroke-width:0.565;stroke-linecap:round;stroke-linejoin:round" d="M 54.1201,35.9566 L 54.5901,36.4753 L 55.0462,37.0064 L 55.4879,37.5494 L 55.9151,38.1039 L 56.3273,38.6696 L 56.7244,39.246 L 57.106,39.8329 L 57.4719,40.4296 L 57.8217,41.0359 L 58.1554,41.6512 L 58.4725,42.2753 L 58.7729,42.9075 L 59.0564,43.5475 L 59.3228,44.1948 L 59.5719,44.849 L 59.8035,45.5095 L 60.0175,46.176 L 60.2136,46.8479 L 60.3919,47.5248 L 60.552,48.2063 L 60.694,48.8917 M 61.1806,46.9518 L 60.694,48.8917 L 59.4769,47.3047" />
+    <text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:7.05556px;line-height:1;font-family:'DejaVu Sans',sans-serif;letter-spacing:0.264583px;text-anchor:middle;fill:#000000;stroke:none" x="72.8209" y="17.4494">Spread + Splay</text>
+    <text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:4.77389px;line-height:1;font-family:'DejaVu Sans',sans-serif;letter-spacing:0.179021px;text-anchor:middle;fill:#000000;stroke:none" x="72.8209" y="23.9281">(around Origin)</text>
+  </g>
+  <g
+     id="thumbfan_4"
+     inkscape:label="thumbfan_4"
+     transform="translate(657.187,326.0)"
+     inkscape:export-filename="../docs/assets/thumbfan_4.png"
+     inkscape:export-xdpi="147.66258"
+     inkscape:export-ydpi="147.66258">
+    <rect style="fill:#ffffff;stroke:none" width="103.20827" height="80.41436" x="0" y="0" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,35.7466 L 24.0542,35.7466 L 24.0542,20.1977 L 8.5052,20.1977 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 8.5052,19.3339 L 24.0542,19.3339 L 24.0542,3.7849 L 8.5052,3.7849 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,37.4743 L 40.467,37.4743 L 40.467,21.9253 L 24.918,21.9253 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 24.918,21.0615 L 40.467,21.0615 L 40.467,5.5126 L 24.918,5.5126 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 18.8712,53.8871 L 34.4202,53.8871 L 34.4202,38.3381 L 18.8712,38.3381 Z" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 36.9495,55.0023 L 50.6785,62.3021 L 57.9782,48.5732 L 44.2493,41.2734 Z" />
+    <path style="fill:none;stroke:#808080;stroke-width:0.565;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:1.13, 0.565" d="M 47.4639,51.7878 L 63.6716,60.4056" />
+    <path style="fill:none;fill-rule:evenodd;stroke:#cccccc;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 53.1573,63.6201 L 66.8862,70.9199 L 74.186,57.191 L 60.4571,49.8912 Z" />
+    <g transform="translate(47.4639,51.7878) rotate(-62) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <g transform="translate(63.6716,60.4056) rotate(-62) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#cccccc;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <path style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4" d="M 53.0174,63.7754 L 61.7123,76.6661 L 74.603,67.9712 L 65.9081,55.0806 Z" />
+    <g transform="translate(63.8102,65.8733) rotate(-34) scale(0.46916) translate(-64.985443,-37.208195)" style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round"><circle style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round" cx="64.985443" cy="37.208195" r="5.1319785" /><rect style="fill:none;stroke:#0589de;stroke-width:1.6;stroke-linecap:round" width="4.465908" height="0.63358" x="67.849419" y="36.891403" /></g>
+    <circle style="fill:none;stroke:#52b413;stroke-width:0.75" cx="52.7759" cy="63.4174" r="1.5" />
+    <path style="fill:none;stroke:#000000;stroke-width:0.565;stroke-linecap:round;stroke-linejoin:round" d="M 76.4173,55.6375 L 76.6158,56.269 L 76.7975,56.9055 L 76.9621,57.5465 L 77.1097,58.1918 L 77.2401,58.8407 L 77.3531,59.4929 L 77.4488,60.1479 L 77.527,60.8051 L 77.5877,61.4642 L 77.6309,62.1247 L 77.6564,62.7861 L 77.6644,63.448 L 77.6548,64.1098 L 77.6276,64.7712 L 77.5828,65.4316 L 77.5205,66.0905 L 77.4406,66.7476 L 77.3434,67.4023 L 77.2287,68.0542 L 77.0968,68.7028 L 76.9476,69.3477 M 78.201,67.7892 L 76.9476,69.3477 L 76.5059,67.3971" />
+    <text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:7.05556px;line-height:1;font-family:'DejaVu Sans',sans-serif;letter-spacing:0.264583px;text-anchor:middle;fill:#000000;stroke:none" x="72.8209" y="17.4494">Splay Adds Up</text>
+  </g>
 </svg>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="720" viewBox="0 0 600 720">
+  <!--
+    Outlines filter example "Combination": which keys an OR and an AND filter select.
+    Top panel "OR": `where: [thumb, matrix_pinky_bottom]`.
+    Bottom panel "AND": `where: [[alpha, /_home/]]`.
+    Copied from the "Tags" template (helpers/outlines_filter_tags.svg); only the selected keys,
+    the captions, the two panel labels and this comment differ.
+    Traced from Ergogen v4.3.0 output (run with -d) for the shared filter base:
+      points.zones:
+        matrix:
+          key.tags: [alpha]
+          columns: {pinky: , ring.key.stagger: 5, index.key.stagger: 2}
+          rows: {bottom: , home: }
+        thumbs:
+          key.tags: [thumb]
+          anchor: {ref: matrix_index_bottom, shift: [0, -u - 4]}
+          columns: {tucky: , reachy.key: {spread: 21, splay: -15}}
+      outlines:
+        either: [{what: rectangle, where: [thumb, matrix_pinky_bottom], size: 14}]
+        both: [{what: rectangle, where: [[alpha, /_home/]], size: 14}]
+    Points from points/points.yaml (x, y, r in Ergogen coordinates, y-up):
+      matrix_pinky_bottom [0, 0, 0]    matrix_pinky_home [0, 19, 0]
+      matrix_ring_bottom  [19, 5, 0]   matrix_ring_home  [19, 24, 0]
+      matrix_index_bottom [38, 7, 0]   matrix_index_home [38, 26, 0]
+      thumbs_tucky        [38, -16, 0] thumbs_reachy     [59, -16, -15]
+    Every matrix key is tagged "alpha" and both thumb keys "thumb".
+    Each key is a 14 x 14 mm switch square (not the 18 x 18 mm key size from meta), the
+    `size: 14` the outline places, so the selected squares match the engine output exactly:
+    outlines/either.svg holds matrix_pinky_bottom, thumbs_tucky and thumbs_reachy
+    (x -7..67.57, y -24.57..7 mm), and outlines/both.svg the three home-row squares
+    (x -7..45, y 12..33 mm).
+    Names are split after the zone prefix to fit inside the square.
+
+    Panels: "panel" (top, OR) fills y 0..360, and "panel_2" (bottom, AND) is the same panel
+    moved down with translate(0, 360). Groups in the bottom panel take the suffix "_2".
+    Each panel has its label ("OR", "AND") in the top left corner and its `where` caption below the keys.
+    Inside each panel, "keys" is drawn at 5 px per mm with the Ergogen origin (matrix_pinky_bottom)
+    at (154, 189): px = 154 + 5x, py = 189 - 5y. Ergogen rotations are counterclockwise,
+    so r = -15 becomes rotate(15) in SVG. Keys span px 119..492, py 24..312.
+    To mark a key as selected, add the class "selected" to its group; nothing else changes.
+    Export at 600 x 720 with headless Chrome.
+  -->
+  <defs>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <style>
+      .key rect { fill: none; stroke: #b5b5b5; stroke-width: 1; }
+      .key.selected rect { fill: #ffe3e3; stroke: #ff2626; stroke-width: 1.6; }
+      .key text { font-family: sans-serif; font-size: 10px; fill: #808080; text-anchor: middle; }
+      .caption { font-family: sans-serif; font-size: 16px; fill: #000000; text-anchor: middle; }
+      .label { font-family: sans-serif; font-size: 18px; font-weight: bold; fill: #000000; }
+    </style>
+  </defs>
+  <rect id="background" width="600" height="720" fill="#ffffff" />
+  <g id="panel">
+    <text id="label" class="label" x="24" y="44">OR</text>
+    <g id="keys" transform="translate(154, 189)">
+      <g id="matrix_pinky_bottom" class="key selected" transform="translate(0, 0)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">pinky_bottom</text>
+      </g>
+      <g id="matrix_pinky_home" class="key" transform="translate(0, -95)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">pinky_home</text>
+      </g>
+      <g id="matrix_ring_bottom" class="key" transform="translate(95, -25)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">ring_bottom</text>
+      </g>
+      <g id="matrix_ring_home" class="key" transform="translate(95, -120)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">ring_home</text>
+      </g>
+      <g id="matrix_index_bottom" class="key" transform="translate(190, -35)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">index_bottom</text>
+      </g>
+      <g id="matrix_index_home" class="key" transform="translate(190, -130)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">index_home</text>
+      </g>
+      <g id="thumbs_tucky" class="key selected" transform="translate(190, 80)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">thumbs_</text>
+        <text y="30">tucky</text>
+      </g>
+      <g id="thumbs_reachy" class="key selected" transform="translate(295, 80) rotate(15)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">thumbs_</text>
+        <text y="30">reachy</text>
+      </g>
+    </g>
+    <text id="caption" class="caption" x="300" y="342">where: [thumb, matrix_pinky_bottom]</text>
+  </g>
+  <g id="panel_2" transform="translate(0, 360)">
+    <text id="label_2" class="label" x="24" y="44">AND</text>
+    <g id="keys_2" transform="translate(154, 189)">
+      <g id="matrix_pinky_bottom_2" class="key" transform="translate(0, 0)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">pinky_bottom</text>
+      </g>
+      <g id="matrix_pinky_home_2" class="key selected" transform="translate(0, -95)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">pinky_home</text>
+      </g>
+      <g id="matrix_ring_bottom_2" class="key" transform="translate(95, -25)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">ring_bottom</text>
+      </g>
+      <g id="matrix_ring_home_2" class="key selected" transform="translate(95, -120)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">ring_home</text>
+      </g>
+      <g id="matrix_index_bottom_2" class="key" transform="translate(190, -35)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">index_bottom</text>
+      </g>
+      <g id="matrix_index_home_2" class="key selected" transform="translate(190, -130)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">matrix_</text>
+        <text y="30">index_home</text>
+      </g>
+      <g id="thumbs_tucky_2" class="key" transform="translate(190, 80)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">thumbs_</text>
+        <text y="30">tucky</text>
+      </g>
+      <g id="thumbs_reachy_2" class="key" transform="translate(295, 80) rotate(15)">
+        <rect x="-35" y="-35" width="70" height="70" />
+        <use xlink:href="#point" />
+        <text y="19">thumbs_</text>
+        <text y="30">reachy</text>
+      </g>
+    </g>
+    <text id="caption_2" class="caption" x="300" y="342">where: [[alpha, /_home/]]</text>
+  </g>
+</svg>

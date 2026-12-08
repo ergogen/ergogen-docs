@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="310" viewBox="0 0 800 310">
+  <!--
+    PCBs, "Simple Keys + MCU" example: footprints placed by Ergogen, un-routed.
+    Traced from Ergogen v4.3.0 output (node src/cli.js example.yaml -o out -d) for the
+    config in docs/pcbs.md: a mirrored 3x2 matrix, `mx` and `diode` at every key
+    (diode adjust.shift [0, -4.7]), `promicro` at the average of the two index home keys,
+    turned by adjust.rotate -90 so its USB port (the small box, from the footprint's Dwgs.User overhang) points up.
+    Edge cut: outlines/board.svg path, unchanged. Footprints: the (at x y r) clauses of
+    pcbs/main.kicad_pcb (KiCad mm, y down); pad offsets from src/footprints/mx.js,
+    diode.js and promicro.js. The diode symbol is drawn larger than its silkscreen.
+    Overview: 3.6 px per mm. Coordinates inside the group are px = (232 + 3.6 * (kx + 9), 62 + 3.6 * (ky + 38)),
+      and the group is moved by translate(14, 12), so on the canvas px = (246 + 3.6 * (kx + 9), 74 + 3.6 * (ky + 38)).
+    Inset (matrix_pinky_home, the 14 mm switch square): coordinates inside the group are drawn at 12 px per mm,
+      px = (30 + 12 * (dx + 7), 46.4 + 12 * (dy + 7)), offsets from the key in KiCad mm, and the group's transform
+      scales them to 15 px per mm, so on the canvas px = (10 + 15 * (dx + 7), 50 + 15 * (dy + 7)).
+    Labels sit outside the transformed groups, at 24 px.
+    Grey: switches and diodes. Blue: controller and its USB port. Red: the pinky_home net.
+    Export at 800 x 310 with headless Chrome.
+  -->
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#000000" />
+    </marker>
+  </defs>
+  <rect id="background" width="800" height="310" fill="#ffffff" />
+  <g id="overview" transform="translate(14, 12)">
+    <path id="edge-cut" d="M 232 231.2 L 296.8 231.2 L 296.8 213.2 L 365.2 213.2 L 365.2 206 L 433.6 206 L 433.6 170 L 574 170 L 574 206 L 642.4 206 L 642.4 213.2 L 710.8 213.2 L 710.8 231.2 L 775.6 231.2 L 775.6 98 L 707.2 98 L 707.2 80 L 638.8 80 L 638.8 72.8 L 606.4 72.8 L 606.4 40.4 L 401.2 40.4 L 401.2 72.8 L 368.8 72.8 L 368.8 80 L 300.4 80 L 300.4 98 L 232 98 Z" fill="none" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter" />
+    <g id="switches">
+      <g><rect x="239.2" y="173.6" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="273.54" cy="180.51" r="4.11" fill="#808080" /><circle cx="250.68" cy="189.66" r="4.11" fill="#808080" /></g>
+      <g><rect x="239.2" y="105.2" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="273.54" cy="112.11" r="4.11" fill="#ff2626" /><circle cx="250.68" cy="121.26" r="4.11" fill="#808080" /></g>
+      <g><rect x="307.6" y="155.6" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="341.94" cy="162.51" r="4.11" fill="#808080" /><circle cx="319.08" cy="171.66" r="4.11" fill="#808080" /></g>
+      <g><rect x="307.6" y="87.2" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="341.94" cy="94.11" r="4.11" fill="#808080" /><circle cx="319.08" cy="103.26" r="4.11" fill="#808080" /></g>
+      <g><rect x="376" y="148.4" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="410.34" cy="155.31" r="4.11" fill="#808080" /><circle cx="387.48" cy="164.46" r="4.11" fill="#808080" /></g>
+      <g><rect x="376" y="80" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="410.34" cy="86.91" r="4.11" fill="#808080" /><circle cx="387.48" cy="96.06" r="4.11" fill="#808080" /></g>
+      <g><rect x="718" y="173.6" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="752.34" cy="180.51" r="4.11" fill="#808080" /><circle cx="729.48" cy="189.66" r="4.11" fill="#808080" /></g>
+      <g><rect x="718" y="105.2" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="752.34" cy="112.11" r="4.11" fill="#808080" /><circle cx="729.48" cy="121.26" r="4.11" fill="#808080" /></g>
+      <g><rect x="649.6" y="155.6" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="683.94" cy="162.51" r="4.11" fill="#808080" /><circle cx="661.08" cy="171.66" r="4.11" fill="#808080" /></g>
+      <g><rect x="649.6" y="87.2" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="683.94" cy="94.11" r="4.11" fill="#808080" /><circle cx="661.08" cy="103.26" r="4.11" fill="#808080" /></g>
+      <g><rect x="581.2" y="148.4" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="615.54" cy="155.31" r="4.11" fill="#808080" /><circle cx="592.68" cy="164.46" r="4.11" fill="#808080" /></g>
+      <g><rect x="581.2" y="80" width="50.4" height="50.4" fill="none" stroke="#808080" stroke-width="1.2" /><circle cx="615.54" cy="86.91" r="4.11" fill="#808080" /><circle cx="592.68" cy="96.06" r="4.11" fill="#808080" /></g>
+    </g>
+    <g id="diodes">
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="253.88" y1="215.72" x2="261.16" y2="215.72" /><line x1="261.16" y1="212.12" x2="261.16" y2="219.32" /><path d="M 261.16 215.72 L 267.64 212.12 L 267.64 219.32 Z" /><line x1="267.64" y1="215.72" x2="274.69" y2="215.72" /><rect x="247.48" y="212.52" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="278.12" cy="215.72" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="253.88" y1="147.32" x2="261.16" y2="147.32" /><line x1="261.16" y1="143.72" x2="261.16" y2="150.92" /><path d="M 261.16 147.32 L 267.64 143.72 L 267.64 150.92 Z" /><line x1="267.64" y1="147.32" x2="274.69" y2="147.32" /><rect x="247.48" y="144.12" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="278.12" cy="147.32" r="3.43" fill="#ff2626" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="322.28" y1="197.72" x2="329.56" y2="197.72" /><line x1="329.56" y1="194.12" x2="329.56" y2="201.32" /><path d="M 329.56 197.72 L 336.04 194.12 L 336.04 201.32 Z" /><line x1="336.04" y1="197.72" x2="343.09" y2="197.72" /><rect x="315.88" y="194.52" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="346.52" cy="197.72" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="322.28" y1="129.32" x2="329.56" y2="129.32" /><line x1="329.56" y1="125.72" x2="329.56" y2="132.92" /><path d="M 329.56 129.32 L 336.04 125.72 L 336.04 132.92 Z" /><line x1="336.04" y1="129.32" x2="343.09" y2="129.32" /><rect x="315.88" y="126.12" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="346.52" cy="129.32" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="390.68" y1="190.52" x2="397.96" y2="190.52" /><line x1="397.96" y1="186.92" x2="397.96" y2="194.12" /><path d="M 397.96 190.52 L 404.44 186.92 L 404.44 194.12 Z" /><line x1="404.44" y1="190.52" x2="411.49" y2="190.52" /><rect x="384.28" y="187.32" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="414.92" cy="190.52" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="390.68" y1="122.12" x2="397.96" y2="122.12" /><line x1="397.96" y1="118.52" x2="397.96" y2="125.72" /><path d="M 397.96 122.12 L 404.44 118.52 L 404.44 125.72 Z" /><line x1="404.44" y1="122.12" x2="411.49" y2="122.12" /><rect x="384.28" y="118.92" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="414.92" cy="122.12" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="732.68" y1="215.72" x2="739.96" y2="215.72" /><line x1="739.96" y1="212.12" x2="739.96" y2="219.32" /><path d="M 739.96 215.72 L 746.44 212.12 L 746.44 219.32 Z" /><line x1="746.44" y1="215.72" x2="753.49" y2="215.72" /><rect x="726.28" y="212.52" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="756.92" cy="215.72" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="732.68" y1="147.32" x2="739.96" y2="147.32" /><line x1="739.96" y1="143.72" x2="739.96" y2="150.92" /><path d="M 739.96 147.32 L 746.44 143.72 L 746.44 150.92 Z" /><line x1="746.44" y1="147.32" x2="753.49" y2="147.32" /><rect x="726.28" y="144.12" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="756.92" cy="147.32" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="664.28" y1="197.72" x2="671.56" y2="197.72" /><line x1="671.56" y1="194.12" x2="671.56" y2="201.32" /><path d="M 671.56 197.72 L 678.04 194.12 L 678.04 201.32 Z" /><line x1="678.04" y1="197.72" x2="685.09" y2="197.72" /><rect x="657.88" y="194.52" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="688.52" cy="197.72" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="664.28" y1="129.32" x2="671.56" y2="129.32" /><line x1="671.56" y1="125.72" x2="671.56" y2="132.92" /><path d="M 671.56 129.32 L 678.04 125.72 L 678.04 132.92 Z" /><line x1="678.04" y1="129.32" x2="685.09" y2="129.32" /><rect x="657.88" y="126.12" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="688.52" cy="129.32" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="595.88" y1="190.52" x2="603.16" y2="190.52" /><line x1="603.16" y1="186.92" x2="603.16" y2="194.12" /><path d="M 603.16 190.52 L 609.64 186.92 L 609.64 194.12 Z" /><line x1="609.64" y1="190.52" x2="616.69" y2="190.52" /><rect x="589.48" y="187.32" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="620.12" cy="190.52" r="3.43" fill="#808080" stroke="none" /></g>
+      <g fill="none" stroke="#808080" stroke-width="1"><line x1="595.88" y1="122.12" x2="603.16" y2="122.12" /><line x1="603.16" y1="118.52" x2="603.16" y2="125.72" /><path d="M 603.16 122.12 L 609.64 118.52 L 609.64 125.72 Z" /><line x1="609.64" y1="122.12" x2="616.69" y2="122.12" /><rect x="589.48" y="118.92" width="6.4" height="6.4" fill="#808080" stroke="none" /><circle cx="620.12" cy="122.12" r="3.43" fill="#808080" stroke="none" /></g>
+    </g>
+    <g id="controller">
+      <rect x="471.8" y="41.19" width="64" height="118.87" fill="none" stroke="#0589de" stroke-width="1.6" />
+      <rect x="490.08" y="35.71" width="27.44" height="18.28" fill="none" stroke="#0589de" stroke-width="1.6" />
+      <g fill="#0589de"><rect x="473.22" y="51.75" width="6.31" height="6.31" /><circle cx="476.37" cy="64.05" r="3.15" /><circle cx="476.37" cy="73.2" r="3.15" /><circle cx="476.37" cy="82.34" r="3.15" /><circle cx="476.37" cy="91.48" r="3.15" /><circle cx="476.37" cy="100.63" r="3.15" /><circle cx="476.37" cy="109.77" r="3.15" /><circle cx="476.37" cy="118.92" r="3.15" /><circle cx="476.37" cy="128.06" r="3.15" /><circle cx="476.37" cy="137.2" r="3.15" /><circle cx="476.37" cy="146.35" r="3.15" /><circle cx="476.37" cy="155.49" r="3.15" /><circle cx="531.23" cy="54.91" r="3.15" /><circle cx="531.23" cy="64.05" r="3.15" /><circle cx="531.23" cy="73.2" r="3.15" /><circle cx="531.23" cy="82.34" r="3.15" /><circle cx="531.23" cy="91.48" r="3.15" /><circle cx="531.23" cy="100.63" r="3.15" /><circle cx="531.23" cy="109.77" r="3.15" /><circle cx="531.23" cy="118.92" r="3.15" /><circle cx="531.23" cy="128.06" r="3.15" /><circle cx="531.23" cy="137.2" r="3.15" /><circle cx="531.23" cy="146.35" r="3.15" /><circle cx="531.23" cy="155.49" r="3.15" /></g>
+    </g>
+  </g>
+  <g id="inset-links" fill="none" stroke="#b5b5b5" stroke-width="1.2" stroke-dasharray="5 4">
+    <line x1="220" y1="50" x2="253.2" y2="117.2" />
+    <line x1="220" y1="260" x2="253.2" y2="167.6" />
+  </g>
+  <g id="inset" transform="translate(10, 50) scale(1.25) translate(-30, -46.4)">
+    <rect x="30" y="46.4" width="168" height="168" fill="#ffffff" stroke="#808080" stroke-width="2" />
+    <line id="net-pinky_home" x1="144.48" y1="69.44" x2="159.72" y2="186.8" stroke="#ff2626" stroke-width="1.6" stroke-dasharray="6 4" />
+    <circle cx="144.48" cy="69.44" r="13.72" fill="#ff2626" />
+    <circle cx="68.28" cy="99.92" r="13.72" fill="#808080" />
+    <g fill="none" stroke="#808080" stroke-width="1.6"><line x1="78.95" y1="186.8" x2="103.2" y2="186.8" /><line x1="103.2" y1="174.8" x2="103.2" y2="198.8" /><path d="M 103.2 186.8 L 124.8 174.8 L 124.8 198.8 Z" /><line x1="124.8" y1="186.8" x2="148.29" y2="186.8" /><rect x="57.61" y="176.13" width="21.34" height="21.34" fill="#808080" stroke="none" /><circle cx="159.72" cy="186.8" r="11.43" fill="#ff2626" stroke="none" /></g>
+    <g fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrowhead)">
+      <line id="net-pinky" x1="68.28" y1="83.2" x2="68.28" y2="34.4" />
+      <line id="net-home" x1="68.28" y1="200.47" x2="68.28" y2="226.4" />
+    </g>
+  </g>
+  <g id="inset-labels" font-family="sans-serif" font-size="24" text-anchor="middle">
+    <text x="57.85" y="28" fill="#000000">pinky</text>
+    <text x="57.85" y="300" fill="#000000">home</text>
+    <text x="154" y="180" fill="#ff2626" text-anchor="end">pinky_home</text>
+  </g>
+</svg>

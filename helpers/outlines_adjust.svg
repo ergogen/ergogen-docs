@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="2000" viewBox="0 0 600 2000">
+  <!--
+    Outlines example "Adjustments": a PCB outline built in five steps, one 600 x 400 frame per step,
+    stacked top to bottom (step N at y = 400 * (N - 1)). Each frame exports to
+    docs/assets/outlines_adjust_N.png.
+    Traced from Ergogen v4.3.0 output for the shared outlines base points
+    (matrix zone of pinky/ring/index x bottom/home with ring.key.stagger 5 and index.key.stagger 2,
+    thumbs zone anchored at matrix_index_bottom shifted [0, -u - 4], reachy.key: {spread: 21, splay: -15}), and:
+      outlines:
+        _keys:      [{what: rectangle, where: true, size: 18, bound: true}]
+        controller: [{what: rectangle, where: matrix_index_home, size: [18, 33],
+                      adjust.shift: [9 + 3 + 0.5 sx, 9 - 0.5 sy]}]
+        _logo:      [{what: ergogen_logo, scale: 0.8}]
+        logo:       [{what: outline, name: _logo, where: thumbs_tucky, adjust.shift: [-u, 0]}]
+        joined:     [{what: outline, name: _keys}, {what: outline, name: controller},
+                     {what: rectangle, where: matrix_index_home, size: [18, 12],
+                      adjust.shift: [9 + 3 + 0.5 sx, 9 - 33 - 0.5 sy]},
+                     {what: rectangle, where: thumbs_tucky, size: [20, 18], adjust.shift: [-u, 0]}]
+        expanded:   [{what: outline, name: joined, expand: 3}]
+        pcb:        [{what: outline, name: expanded, fillet: 1.5}]
+    Points (x, y in Ergogen millimeters, y-up):
+      matrix_pinky_bottom [0, 0]    matrix_pinky_home [0, 19]
+      matrix_ring_bottom  [19, 5]   matrix_ring_home  [19, 24]
+      matrix_index_bottom [38, 7]   matrix_index_home [38, 26]
+      thumbs_tucky [38, -16]        thumbs_reachy [59, -16], r -15
+    Geometry, from the engine's outline models:
+      controller  x 50..68, y 2..35, center (59, 18.5): 3 mm right of the index keys, tops lined up.
+      _logo       the built-in ergogen_logo (15 x 9.058, centered on its origin) at 0.8: 12 x 7.246 on [0, 0].
+      logo        _logo moved one u (19 mm) left of thumbs_tucky to (19, -16), under the ring column:
+                  x 13..25, y -19.623..-12.377.
+      filler      x 50..68, y -10..2, under the controller and into reachy (top-right corner (70.023, -9.636)).
+      pad         x 9..29, y -25..-7, on the logo's spot: touches the pinky key (x 9) and tucky (x 29),
+                  bottom edge in line with tucky's.
+      joined      one piece with slits that expand closes: 3 mm (index keys to controller, and pad to
+                  ring bottom key), 5 mm (index bottom to tucky), 0.39 mm (index bottom to reachy's bound
+                  corner at (42.977, -2.389)).
+      expanded    one piece, x -12..73.023, y -30.023..38, round joints of radius 3 on the outer corners.
+                  Inner corners: (6, -12), (7, 31) at a 2 mm edge, (26.172, 36), (48.5, 37.6) between
+                  two round joints, (71, -6.8), and a 158 degree bend at (57.346, -27.98) beside a
+                  0.35 mm sliver of round joint.
+      pcb         expanded with radius 1.5 arcs at the five inner corners: centers (4.5, -13.5), (5.5, 32.5),
+                  (25.258, 37.5), (48.5, 39.243), (72.5, -5.879). The 158 degree bend stays.
+                  makerjs also leaves zero-length arcs where a line meets a round joint; they draw nothing.
+
+    Frames: Ergogen millimeters through translate(147.5, 220) scale(5, -5), so px = 147.5 + 5x and
+    py = 220 - 5y inside each frame (5 px per mm, as in the filter figures). Strokes use
+    non-scaling-stroke, so widths are in px. Arcs are counterclockwise in Ergogen coordinates
+    (sweep flag 1 under the y flip).
+      1  keys as 18 x 18 squares (context), controller (result), gray marker on matrix_index_home,
+         black arrow, red marker on the controller's center.
+      2  keys and controller (context), the unscaled 15 mm logo drawn on the final spot (before; the
+         engine scales _logo on [0, 0], but the figure shows one logo on the board, so the size change
+         is drawn where the logo ends up), gray marker on thumbs_tucky, black arrow, red marker on
+         (19, -16), and logo (result) drawn over the red marker so it stays whole.
+      3  keys and logo (context), joined (result), the filler and pad rectangles (change).
+      4  logo (context), joined (before), expanded (result).
+      5  logo (context), expanded (before), pcb (result), its radius 1.5 arcs (change). A lens magnifies
+         3 times (15 px per mm) around (5.5, -12.5), the corner at (6, -12): lens radius 40 px at
+         frame px (125, 330), source circle radius 13.3 px, dashed link between them.
+
+    Colors: context light gray #d9d9d9, before gray #b5b5b5, result black 1.6 px, change red #ff2626
+    1.6 px drawn on top. Point markers gray #808080 for the starting point and red for the point
+    adjust moves to; the arrow black. Lens and link gray.
+
+    Export: headless Chrome ignores #svgView fragments, so each frame is cropped through a
+    600 x 400 HTML page that shows this file in an img with margin-top -400 * (N - 1) px,
+    screenshot by google-chrome in headless=new mode with hide-scrollbars, a white
+    default-background-color, window-size 600,400, and screenshot=outlines_adjust_N.png.
+  -->
+  <defs>
+    <style>
+      .key { fill: none; stroke: #d9d9d9; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .before { fill: none; stroke: #b5b5b5; stroke-width: 1.6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+      .result { fill: none; stroke: #000000; stroke-width: 1.6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+      .added { fill: none; stroke: #ff2626; stroke-width: 1.6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+      .arrow { fill: none; stroke: #000000; stroke-width: 1.4; }
+      .arrow-head { fill: #000000; stroke: none; }
+      .lens { fill: none; stroke: #b5b5b5; stroke-width: 1; }
+      .link { fill: none; stroke: #c8c8c8; stroke-width: 1; stroke-dasharray: 4 3; }
+    </style>
+    <g id="point">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#808080" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#808080" stroke-width="2.2" />
+    </g>
+    <g id="point_moved">
+      <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#ff2626" stroke-width="1.6" />
+      <line x1="0" y1="-2" x2="0" y2="-8" stroke="#ff2626" stroke-width="2.2" />
+    </g>
+  </defs>
+  <rect width="600" height="2000" fill="#ffffff" />
+  <g id="step1" transform="translate(0, 0)">
+    <!-- Step 1: adjust places the controller beside the index column -->
+    <g transform="translate(147.5, 220) scale(5, -5)">
+      <path class="key" d="M -9 -9 L 9 -9 L 9 9 L -9 9 L -9 -9 Z M -9 10 L 9 10 L 9 28 L -9 28 L -9 10 Z M 10 -4 L 28 -4 L 28 14 L 10 14 L 10 -4 Z M 10 15 L 28 15 L 28 33 L 10 33 L 10 15 Z M 29 -2 L 47 -2 L 47 16 L 29 16 L 29 -2 Z M 29 17 L 47 17 L 47 35 L 29 35 L 29 17 Z M 29 -25 L 47 -25 L 47 -7 L 29 -7 L 29 -25 Z M 47.977 -22.364 L 65.364 -27.023 L 70.023 -9.636 L 52.636 -4.977 L 47.977 -22.364 Z" />
+      <path class="result" d="M 50 2 L 68 2 L 68 35 L 50 35 L 50 2 Z" />
+    </g>
+    <use href="#point" x="337.5" y="90" />
+    <line class="arrow" x1="344.09" y1="92.35" x2="426.49" y2="121.78" />
+    <path class="arrow-head" d="M 434.97 124.81 L 424.20 125.21 L 426.89 117.68 Z" />
+    <use href="#point_moved" x="442.5" y="127.5" />
+  </g>
+  <g id="step2" transform="translate(0, 400)">
+    <!-- Step 2: scale sizes the logo at the origin, then adjust moves it one key left of thumbs_tucky -->
+    <g transform="translate(147.5, 220) scale(5, -5)">
+      <path class="key" d="M -9 -9 L 9 -9 L 9 9 L -9 9 L -9 -9 Z M -9 10 L 9 10 L 9 28 L -9 28 L -9 10 Z M 10 -4 L 28 -4 L 28 14 L 10 14 L 10 -4 Z M 10 15 L 28 15 L 28 33 L 10 33 L 10 15 Z M 29 -2 L 47 -2 L 47 16 L 29 16 L 29 -2 Z M 29 17 L 47 17 L 47 35 L 29 35 L 29 17 Z M 29 -25 L 47 -25 L 47 -7 L 29 -7 L 29 -25 Z M 47.977 -22.364 L 65.364 -27.023 L 70.023 -9.636 L 52.636 -4.977 L 47.977 -22.364 Z" />
+      <path class="key" d="M 50 2 L 68 2 L 68 35 L 50 35 L 50 2 Z" />
+      <path class="before" d="M 11.5 -11.471 L 26.5 -11.471 L 26.5 -14.473 L 25.003 -12.998 L 11.5 -12.998 L 11.5 -11.471 Z M 14.524 -15.236 L 21.129 -15.236 L 19.602 -16.764 L 13.001 -16.764 L 14.524 -15.236 Z M 11.5 -19.002 L 25.003 -19.002 L 26.5 -17.501 L 26.5 -20.529 L 11.5 -20.529 L 11.5 -19.002 Z" />
+    </g>
+    <use href="#point" x="337.5" y="300" />
+    <line class="arrow" x1="330.50" y1="300.00" x2="259.50" y2="300.00" />
+    <path class="arrow-head" d="M 250.50 300.00 L 260.50 296.00 L 260.50 304.00 Z" />
+    <use href="#point_moved" x="242.5" y="300" />
+    <g transform="translate(147.5, 220) scale(5, -5)">
+      <path class="result" d="M 13 -12.377 L 25 -12.377 L 25 -14.778 L 23.802 -13.598 L 13 -13.598 L 13 -12.377 Z M 15.419 -15.389 L 20.703 -15.389 L 19.482 -16.611 L 14.201 -16.611 L 15.419 -15.389 Z M 13 -18.402 L 23.802 -18.402 L 25 -17.201 L 25 -19.623 L 13 -19.623 L 13 -18.402 Z" />
+    </g>
+  </g>
+  <g id="step3" transform="translate(0, 800)">
+    <!-- Step 3: joined combines the keys, the controller and two rectangles (red) -->
+    <g transform="translate(147.5, 220) scale(5, -5)">
+      <path class="key" d="M -9 -9 L 9 -9 L 9 9 L -9 9 L -9 -9 Z M -9 10 L 9 10 L 9 28 L -9 28 L -9 10 Z M 10 -4 L 28 -4 L 28 14 L 10 14 L 10 -4 Z M 10 15 L 28 15 L 28 33 L 10 33 L 10 15 Z M 29 -2 L 47 -2 L 47 16 L 29 16 L 29 -2 Z M 29 17 L 47 17 L 47 35 L 29 35 L 29 17 Z M 29 -25 L 47 -25 L 47 -7 L 29 -7 L 29 -25 Z M 47.977 -22.364 L 65.364 -27.023 L 70.023 -9.636 L 52.636 -4.977 L 47.977 -22.364 Z" />
+      <path class="key" d="M 13 -12.377 L 25 -12.377 L 25 -14.778 L 23.802 -13.598 L 13 -13.598 L 13 -12.377 Z M 15.419 -15.389 L 20.703 -15.389 L 19.482 -16.611 L 14.201 -16.611 L 15.419 -15.389 Z M 13 -18.402 L 23.802 -18.402 L 25 -17.201 L 25 -19.623 L 13 -19.623 L 13 -18.402 Z" />
+      <path class="result" d="M -9 -9 L 9 -9 L 9 -25 L 57 -25 L 57 -24.782 L 65.364 -27.023 L 70.023 -9.636 L 68 -9.094 L 68 35 L 50 35 L 50 -4.271 L 42.977 -2.389 L 41.741 -7 L 9 -7 L 9 -4 L 28 -4 L 28 -2 L 47 -2 L 47 35 L 29 35 L 29 33 L 10 33 L 10 28 L -9 28 L -9 -9 Z" />
+      <path class="added" d="M 50 -10 L 68 -10 L 68 2 L 50 2 L 50 -10 Z" />
+      <path class="added" d="M 9 -25 L 29 -25 L 29 -7 L 9 -7 L 9 -25 Z" />
+    </g>
+  </g>
+  <g id="step4" transform="translate(0, 1200)">
+    <!-- Step 4: expand grows joined by 3 mm into one piece -->
+    <g transform="translate(147.5, 220) scale(5, -5)">
+      <path class="key" d="M 13 -12.377 L 25 -12.377 L 25 -14.778 L 23.802 -13.598 L 13 -13.598 L 13 -12.377 Z M 15.419 -15.389 L 20.703 -15.389 L 19.482 -16.611 L 14.201 -16.611 L 15.419 -15.389 Z M 13 -18.402 L 23.802 -18.402 L 25 -17.201 L 25 -19.623 L 13 -19.623 L 13 -18.402 Z" />
+      <path class="before" d="M -9 -9 L 9 -9 L 9 -25 L 57 -25 L 57 -24.782 L 65.364 -27.023 L 70.023 -9.636 L 68 -9.094 L 68 35 L 50 35 L 50 -4.271 L 42.977 -2.389 L 41.741 -7 L 9 -7 L 9 -4 L 28 -4 L 28 -2 L 47 -2 L 47 35 L 29 35 L 29 33 L 10 33 L 10 28 L -9 28 L -9 -9 Z" />
+      <path class="result" d="M -9 -12 L 6 -12 L 6 -25 A 3 3 0 0 1 9 -28 L 57 -28 A 3 3 0 0 1 57.346 -27.98 L 64.588 -29.92 A 3 3 0 0 1 68.262 -27.799 L 72.92 -10.412 A 3 3 0 0 1 71 -6.8 L 71 35 A 3 3 0 0 1 68 38 L 50 38 A 3 3 0 0 1 48.5 37.598 A 3 3 0 0 1 47 38 L 29 38 A 3 3 0 0 1 26.172 36 L 10 36 A 3 3 0 0 1 7 33 L 7 31 L -9 31 A 3 3 0 0 1 -12 28 L -12 -9 A 3 3 0 0 1 -9 -12 Z" />
+    </g>
+  </g>
+  <g id="step5" transform="translate(0, 1600)">
+    <!-- Step 5: fillet rounds the inner corners (red) with a 1.5 mm radius -->
+    <g transform="translate(147.5, 220) scale(5, -5)">
+      <path class="key" d="M 13 -12.377 L 25 -12.377 L 25 -14.778 L 23.802 -13.598 L 13 -13.598 L 13 -12.377 Z M 15.419 -15.389 L 20.703 -15.389 L 19.482 -16.611 L 14.201 -16.611 L 15.419 -15.389 Z M 13 -18.402 L 23.802 -18.402 L 25 -17.201 L 25 -19.623 L 13 -19.623 L 13 -18.402 Z" />
+      <path class="before" d="M -9 -12 L 6 -12 L 6 -25 A 3 3 0 0 1 9 -28 L 57 -28 A 3 3 0 0 1 57.346 -27.98 L 64.588 -29.92 A 3 3 0 0 1 68.262 -27.799 L 72.92 -10.412 A 3 3 0 0 1 71 -6.8 L 71 35 A 3 3 0 0 1 68 38 L 50 38 A 3 3 0 0 1 48.5 37.598 A 3 3 0 0 1 47 38 L 29 38 A 3 3 0 0 1 26.172 36 L 10 36 A 3 3 0 0 1 7 33 L 7 31 L -9 31 A 3 3 0 0 1 -12 28 L -12 -9 A 3 3 0 0 1 -9 -12 Z" />
+      <path class="result" d="M -9 -12 L 4.5 -12 A 1.5 1.5 0 0 0 6 -13.5 L 6 -25 A 3 3 0 0 1 9 -28 L 57 -28 A 3 3 0 0 1 57.346 -27.98 L 64.588 -29.92 A 3 3 0 0 1 68.262 -27.799 L 72.92 -10.412 A 3 3 0 0 1 71.675 -7.132 A 1.5 1.5 0 0 0 71 -5.879 L 71 35 A 3 3 0 0 1 68 38 L 50 38 A 3 3 0 0 1 49 37.828 A 1.5 1.5 0 0 0 48 37.829 A 3 3 0 0 1 47 38 L 29 38 A 3 3 0 0 1 26.506 36.667 A 1.5 1.5 0 0 0 25.258 36 L 10 36 A 3 3 0 0 1 7 33 L 7 32.5 A 1.5 1.5 0 0 0 5.5 31 L -9 31 A 3 3 0 0 1 -12 28 L -12 -9 A 3 3 0 0 1 -9 -12 Z" />
+      <path class="added" d="M 6 -13.5 A 1.5 1.5 0 0 1 4.5 -12 M 71 -5.879 A 1.5 1.5 0 0 1 71.674 -7.131 M 48 37.829 A 1.5 1.5 0 0 1 49 37.829 M 25.258 36 A 1.5 1.5 0 0 1 26.505 36.667 M 5.5 31 A 1.5 1.5 0 0 1 7 32.5" />
+    </g>
+    <clipPath id="lens-clip"><circle cx="125" cy="330" r="40" /></clipPath>
+    <circle class="lens" cx="175" cy="282.5" r="13.3333" />
+    <line class="link" x1="165.33" y1="291.68" x2="154.00" y2="302.45" />
+    <circle cx="125" cy="330" r="40" fill="#ffffff" />
+    <g clip-path="url(#lens-clip)"><g transform="translate(125, 330) scale(15, -15) translate(-5.5, 12.5)">
+      <path class="before" d="M -9 -12 L 6 -12 L 6 -25 A 3 3 0 0 1 9 -28 L 57 -28 A 3 3 0 0 1 57.346 -27.98 L 64.588 -29.92 A 3 3 0 0 1 68.262 -27.799 L 72.92 -10.412 A 3 3 0 0 1 71 -6.8 L 71 35 A 3 3 0 0 1 68 38 L 50 38 A 3 3 0 0 1 48.5 37.598 A 3 3 0 0 1 47 38 L 29 38 A 3 3 0 0 1 26.172 36 L 10 36 A 3 3 0 0 1 7 33 L 7 31 L -9 31 A 3 3 0 0 1 -12 28 L -12 -9 A 3 3 0 0 1 -9 -12 Z" />
+      <path class="result" d="M -9 -12 L 4.5 -12 A 1.5 1.5 0 0 0 6 -13.5 L 6 -25 A 3 3 0 0 1 9 -28 L 57 -28 A 3 3 0 0 1 57.346 -27.98 L 64.588 -29.92 A 3 3 0 0 1 68.262 -27.799 L 72.92 -10.412 A 3 3 0 0 1 71.675 -7.132 A 1.5 1.5 0 0 0 71 -5.879 L 71 35 A 3 3 0 0 1 68 38 L 50 38 A 3 3 0 0 1 49 37.828 A 1.5 1.5 0 0 0 48 37.829 A 3 3 0 0 1 47 38 L 29 38 A 3 3 0 0 1 26.506 36.667 A 1.5 1.5 0 0 0 25.258 36 L 10 36 A 3 3 0 0 1 7 33 L 7 32.5 A 1.5 1.5 0 0 0 5.5 31 L -9 31 A 3 3 0 0 1 -12 28 L -12 -9 A 3 3 0 0 1 -9 -12 Z" />
+      <path class="added" d="M 6 -13.5 A 1.5 1.5 0 0 1 4.5 -12 M 71 -5.879 A 1.5 1.5 0 0 1 71.674 -7.131 M 48 37.829 A 1.5 1.5 0 0 1 49 37.829 M 25.258 36 A 1.5 1.5 0 0 1 26.505 36.667 M 5.5 31 A 1.5 1.5 0 0 1 7 32.5" />
+    </g></g>
+    <circle class="lens" cx="125" cy="330" r="40" />
+  </g>
+</svg>

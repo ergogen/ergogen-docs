@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="180" viewBox="0 0 800 180">
+  <!-- Source of docs/assets/cases_overview.png (export at 800x180).
+       Traced from Ergogen v4.3.0 output: a single 18 mm key outline "board", "wall" = board with expand: 3,
+       case = wall extruded 8, minus board extruded 6.4 with shift: [0, 0, 1.6].
+       Projection, engine mm to px: sx = cx + 3.75*0.866*(x + y), sy = 117.7 + 3.75*0.5*(x - y) - 3.75*z, with cx the panel center. -->
+  <defs>
+    <pattern id="subtract-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#ffeaea"/>
+      <path d="M3,0 L3,6" stroke="#ff8080" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect id="background" x="0" y="0" width="800" height="180" fill="#ffffff"/>
+  <!-- 1. The wall outline, flat on z = 0 -->
+  <g id="panel-1">
+    <text x="92.2" y="30" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">1. Outline</text>
+    <path d="M24,123.33 L82.46,157.07 A13.78,7.95 0 0 0 101.94,157.07 L160.4,123.33 A13.78,7.95 0 0 0 160.4,112.08 L101.94,78.33 A13.78,7.95 0 0 0 82.46,78.33 L24,112.08 A13.78,7.95 0 0 0 24,123.33 Z" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <!-- 2. The wall outline extruded by 8: side walls, top face, silhouette -->
+  <g id="panel-2">
+    <text x="297.4" y="30" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">2. Extrude</text>
+    <path d="M225.16,87.7 A13.78,7.95 0 0 0 229.2,93.33 L287.66,127.07 A13.78,7.95 0 0 0 307.14,127.07 L365.6,93.33 A13.78,7.95 0 0 0 369.64,87.7 L369.64,117.7 A13.78,7.95 0 0 1 365.6,123.33 L307.14,157.07 A13.78,7.95 0 0 1 287.66,157.07 L229.2,123.33 A13.78,7.95 0 0 1 225.16,117.7 Z" fill="#e6e6e6" stroke="none"/>
+    <path d="M229.2,93.33 L287.66,127.07 A13.78,7.95 0 0 0 307.14,127.07 L365.6,93.33 A13.78,7.95 0 0 0 365.6,82.08 L307.14,48.33 A13.78,7.95 0 0 0 287.66,48.33 L229.2,82.08 A13.78,7.95 0 0 0 229.2,93.33 Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M225.16,87.7 L225.16,117.7 A13.78,7.95 0 0 0 229.2,123.33 L287.66,157.07 A13.78,7.95 0 0 0 307.14,157.07 L365.6,123.33 A13.78,7.95 0 0 0 369.64,117.7 L369.64,87.7" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <!-- 3. Wall part plus the board part (extrude 6.4) shifted up by 1.6, drawn as the subtracted volume -->
+  <g id="panel-3">
+    <text x="502.6" y="30" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">3. Shift / rotate</text>
+    <path d="M430.36,87.7 A13.78,7.95 0 0 0 434.4,93.33 L492.86,127.07 A13.78,7.95 0 0 0 512.34,127.07 L570.8,93.33 A13.78,7.95 0 0 0 574.84,87.7 L574.84,117.7 A13.78,7.95 0 0 1 570.8,123.33 L512.34,157.07 A13.78,7.95 0 0 1 492.86,157.07 L434.4,123.33 A13.78,7.95 0 0 1 430.36,117.7 Z" fill="#e6e6e6" stroke="none"/>
+    <path d="M434.4,93.33 L492.86,127.07 A13.78,7.95 0 0 0 512.34,127.07 L570.8,93.33 A13.78,7.95 0 0 0 570.8,82.08 L512.34,48.33 A13.78,7.95 0 0 0 492.86,48.33 L434.4,82.08 A13.78,7.95 0 0 0 434.4,93.33 Z" fill="#ffffff" stroke="none"/>
+    <path id="subtracted-volume" d="M444.14,87.7 L502.6,53.95 L561.06,87.7 L561.06,111.7 L502.6,145.45 L444.14,111.7 Z" fill="url(#subtract-hatch)" stroke="none"/>
+    <path d="M434.4,93.33 L492.86,127.07 A13.78,7.95 0 0 0 512.34,127.07 L570.8,93.33 A13.78,7.95 0 0 0 570.8,82.08 L512.34,48.33 A13.78,7.95 0 0 0 492.86,48.33 L434.4,82.08 A13.78,7.95 0 0 0 434.4,93.33 Z" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M430.36,87.7 L430.36,117.7 A13.78,7.95 0 0 0 434.4,123.33 L492.86,157.07 A13.78,7.95 0 0 0 512.34,157.07 L570.8,123.33 A13.78,7.95 0 0 0 574.84,117.7 L574.84,87.7" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M444.14,87.7 L502.6,121.45 L561.06,87.7 L502.6,53.95 Z" fill="none" stroke="#ff2626" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M444.14,87.7 L444.14,111.7 L502.6,145.45 L561.06,111.7 L561.06,87.7 M502.6,145.45 L502.6,121.45" fill="none" stroke="#ff2626" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M543.52,141.32 L564.95,153.7" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt"/>
+    <path d="M531.83,128.57 L564.95,147.7" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt"/>
+    <path d="M561.06,132.45 L561.06,139.45" fill="none" stroke="#000000" stroke-width="1"/>
+    <path d="M561.06,157.45 L561.06,164.45" fill="none" stroke="#000000" stroke-width="1"/>
+    <path d="M561.06,145.45 L561.06,151.45" fill="none" stroke="#000000" stroke-width="1"/>
+    <path d="M561.06,145.45 L557.56,138.45 L564.56,138.45 Z" fill="#000000" stroke="none"/>
+    <path d="M561.06,151.45 L564.56,158.45 L557.56,158.45 Z" fill="#000000" stroke="none"/>
+    <text x="567.06" y="152.95" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">1.6</text>
+  </g>
+  <!-- 4. Wall part minus board part: 3 mm walls, 1.6 floor, pocket seen from above -->
+  <g id="panel-4">
+    <text x="707.8" y="30" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#000000">4. Combine</text>
+    <path d="M635.56,87.7 A13.78,7.95 0 0 0 639.6,93.33 L698.06,127.07 A13.78,7.95 0 0 0 717.54,127.07 L776,93.33 A13.78,7.95 0 0 0 780.04,87.7 L780.04,117.7 A13.78,7.95 0 0 1 776,123.33 L717.54,157.07 A13.78,7.95 0 0 1 698.06,157.07 L639.6,123.33 A13.78,7.95 0 0 1 635.56,117.7 Z" fill="#e6e6e6" stroke="none"/>
+    <path d="M639.6,93.33 L698.06,127.07 A13.78,7.95 0 0 0 717.54,127.07 L776,93.33 A13.78,7.95 0 0 0 776,82.08 L717.54,48.33 A13.78,7.95 0 0 0 698.06,48.33 L639.6,82.08 A13.78,7.95 0 0 0 639.6,93.33 Z M649.34,87.7 L707.8,121.45 L766.26,87.7 L707.8,53.95 Z" fill="#ffffff" fill-rule="evenodd" stroke="none"/>
+    <path d="M649.34,87.7 L707.8,121.45 L766.26,87.7 L707.8,53.95 Z" fill="#e6e6e6" stroke="none"/>
+    <path d="M670.13,99.7 L707.8,121.45 L745.47,99.7 L707.8,77.95 Z" fill="#ffffff" stroke="none"/>
+    <path d="M670.13,99.7 L707.8,77.95 L745.47,99.7 M707.8,77.95 L707.8,53.95" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M639.6,93.33 L698.06,127.07 A13.78,7.95 0 0 0 717.54,127.07 L776,93.33 A13.78,7.95 0 0 0 776,82.08 L717.54,48.33 A13.78,7.95 0 0 0 698.06,48.33 L639.6,82.08 A13.78,7.95 0 0 0 639.6,93.33 Z M649.34,87.7 L707.8,121.45 L766.26,87.7 L707.8,53.95 Z" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M635.56,87.7 L635.56,117.7 A13.78,7.95 0 0 0 639.6,123.33 L698.06,157.07 A13.78,7.95 0 0 0 717.54,157.07 L776,123.33 A13.78,7.95 0 0 0 780.04,117.7 L780.04,87.7" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="arrows">
+    <path d="M174.44,102.7 L209.16,102.7" fill="none" stroke="#000000" stroke-width="1.5"/>
+    <path d="M215.16,102.7 L206.16,107.2 L206.16,98.2 Z" fill="#000000" stroke="none"/>
+    <text x="194.8" y="94.7" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">extrude</text>
+    <path d="M379.64,102.7 L414.36,102.7" fill="none" stroke="#000000" stroke-width="1.5"/>
+    <path d="M420.36,102.7 L411.36,107.2 L411.36,98.2 Z" fill="#000000" stroke="none"/>
+    <text x="400" y="94.7" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">shift</text>
+    <path d="M584.84,102.7 L619.56,102.7" fill="none" stroke="#000000" stroke-width="1.5"/>
+    <path d="M625.56,102.7 L616.56,107.2 L616.56,98.2 Z" fill="#000000" stroke="none"/>
+    <text x="605.2" y="78.7" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">operation:</text>
+    <text x="605.2" y="94.7" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">subtract</text>
+  </g>
+</svg>
