@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkergogen_docs)?globalThis.webpackChunkergogen_docs:globalThis.webpackChunkergogen_docs=[]).push([[349],{6221(e){e.exports=JSON.parse('{"name":"empty-indexes","id":"default"}')}}]);
