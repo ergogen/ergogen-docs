@@ -31,6 +31,26 @@ An assignment to `module.exports` won't work.
 
 The CLI prints `Interpreting format: YAML` for YAML and JSON configs, `Interpreting format: JS` for JavaScript configs, and `Interpreting format: KLE (Auto-debug)` for a Keyboard Layout Editor export.
 
+### Keyboard Layout Editor
+
+If you've already drawn your layout in [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/) (KLE), Ergogen can turn it into [`points`](./points.md) for you.
+Save it with **Download JSON**, and pass that file to `ergogen` in place of a config.
+The text on KLE's **Raw data** tab won't do, since it leaves out your notes and isn't quite JSON.
+
+Ergogen turns on debug mode for a KLE file, so you get the converted config in `source/canonical.yaml`, ready to edit, and a drawing of your keys in `points/demo.svg`.
+Keys keep their positions, sizes, and rotations, but each one becomes a zone of its own (`key1`, `key2`, and so on).
+That leaves no shared columns to `stagger` or `splay`, so treat the import as a head start on coordinates.
+
+Two things are worth setting up in KLE before you export:
+
+- **Matrix nets**: A legend made of two numbers joined by an underscore, like `2_3`, sets the key's `row_net` to `row_2` and its `column_net` to `col_3`, which your [footprints](./pcbs.md) can read as `{{row_net}}` and `{{column_net}}`.
+  Ergogen reads only one legend per key, so put it in the first **Top Legend** box or make it the key's only legend.
+  A key without such a legend gets its zone's name as `row_net` and `GND` as `column_net`.
+- **Fields for every key**: Ergogen copies any extra YAML or JSON fields in **Notes** (on the **Keyboard Properties** tab) to every key.
+  That's handy for [`bind`](./outlines.md#explicit).
+  [Autobinding](./outlines.md#automatic) only looks within a zone, so it can't join imported keys, but a `bind: 3` line in **Notes** has every key reach 3 mm out on each side.
+  Leave **Notes** empty if you have no fields to add.
+
 ### Bundles
 
 If your board needs a custom footprint, PCB template, or outline, pass `ergogen` a bundle instead of a config file, either as a folder or as a `.zip` or `.ekb` archive:
