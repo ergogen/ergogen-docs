@@ -70,14 +70,14 @@ When the bundle is a folder, Ergogen follows symbolic links to other folders, wh
 ## Output
 
 Ergogen writes the results from a standalone config or a bundle to the output folder (`output` unless you pass `-o`), with a sub-folder for each kind of result.
-A normal run of a config with a `board` outline, a `plate` case, and a `main` PCB gives us:
+A normal run of a config with a `plate` outline, a `tray` case, and a `main` PCB gives us:
 
 ```text
 output/
 ├── outlines/
-│   └── board.dxf
+│   └── plate.dxf
 ├── cases/
-│   └── plate.jscad
+│   └── tray.jscad
 └── pcbs/
     └── main.kicad_pcb
 ```
