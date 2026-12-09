@@ -152,6 +152,60 @@ All four of these are used in the form `[i/e][s/a]xy(x, y)`, a function call wit
 - `x`/`y` for the properly calculated coordinate values for the given use-case, and
 - `str` containing both `x` and `y` in string form, similarly to how the footprint's global position was supplied via `parsed_params.xy`, defined as `${x} ${y}` (and this is also the default string representation of the whole object, if printed directly).
 
+Use `isxy` and `iaxy` for a footprint's own components (such as pads and silkscreen), placed relative to the key point inside `(module ...)` or `(footprint ...)`.
+Use `esxy` and `eaxy` for whole-PCB elements written outside the footprint's coordinate system (such as copper traces and vias), which KiCad reads in board coordinates.
+The diagram below shows all four helpers placing the same offset `(6, -4)` on a key rotated by `-15` and its mirrored copy.
+
+<div style={{textAlign: 'center'}}>
+
+![A 2 by 2 matrix comparing internal and external footprint coordinate helpers across symmetric and asymmetric columns. Each cell shows a tilted source key on the left and its mirrored copy on the right across a dashed mirror axis. In the top row (Internal: pads, silk, key-relative), each key shows its own rotated x and downward y axes with solid dots for pads: isxy mirrors the red pad to the upper left on the mirrored key, while iaxy keeps the blue pad on the upper right. In the bottom row (External: traces, vias, whole PCB), a board origin [0, 0] compass shows x right and KiCad y down, with copper traces and hollow vias drawn from each key center to the same spots: esxy mirrors the red trace and via across the axis, while eaxy keeps the blue trace and via on the upper right.](./assets/extending_footprint_coordinates.png)
+
+</div>
+
+<details>
+<summary>Pads inside, traces outside</summary>
+
+This bundle places two pads inside `(module coords ...)` with `isxy` and `iaxy`, and two whole-PCB copper traces with vias outside the module with `esxy` and `eaxy`, all at the same offset `(6, -4)` (6 mm right, 4 mm up in KiCad's downward-Y frame).
+Each external trace ends right on its matching internal pad on both halves, even though KiCad reads the pads in the footprint's rotated frame and the traces in board coordinates.
+
+Saved as `footprints/coords.js` in the bundle:
+
+```js
+module.exports = {
+  params: {},
+  body: p => `
+    (module coords (layer F.Cu) ${p.at}
+      (pad 1 smd circle (at ${p.isxy(6, -4)}) (size 1.5 1.5) (layers F.Cu))
+      (pad 2 smd circle (at ${p.iaxy(6, -4)}) (size 1.5 1.5) (layers F.Cu))
+    )
+    (segment (start ${p.esxy(0, 0)}) (end ${p.esxy(6, -4)}) (width 0.25) (layer F.Cu) (net 0))
+    (via (at ${p.esxy(6, -4)}) (size 1.2) (drill 0.6) (layers F.Cu B.Cu) (net 0))
+    (segment (start ${p.eaxy(0, 0)}) (end ${p.eaxy(6, -4)}) (width 0.25) (layer F.Cu) (net 0))
+    (via (at ${p.eaxy(6, -4)}) (size 1.2) (drill 0.6) (layers F.Cu B.Cu) (net 0))
+  `
+}
+```
+
+And placed by the config:
+
+```yaml
+points:
+  zones:
+    thumb:
+      anchor:
+        shift: [-21, 15]
+        rotate: -15
+  mirror: 0
+pcbs:
+  coords:
+    footprints:
+      marks:
+        what: coords
+        where: true
+```
+
+</details>
+
 ## Templates
 
 A custom PCB template is a `.js` file that looks something like the following:

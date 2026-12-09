@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Extending Ergogen, "Pads inside, traces outside" (docs/extending.md, Footprint coordinates): the footprint and config of that example,
+     run as a bundle on Ergogen 4.3.0 with -d. Drawn from pcbs/coords.kicad_pcb in a 2x2 matrix:
+     each module's (at x y r), its isxy/iaxy pads in the top row, and its esxy/eaxy segments and vias in the bottom row.
+     Keys are 18 x 18 mm from the points' width and height. Each cell maps KiCad mm to px at 3.25 px per mm,
+     px = (cx + 3.25 * kx, y0 + 3.25 * ky), with cx = 190 / 462 and y0 = 180.75 / 378.75.
+     Red: symmetric helpers (isxy, esxy). Blue: asymmetric helpers (iaxy, eaxy). Gray/black: keys, local/board axes, and labels.
+     Export at 600 x 448. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="448" viewBox="0 0 600 448">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#808080"/>
+    </marker>
+    <marker id="arr-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#000000"/>
+    </marker>
+  </defs>  <rect id="background" x="0" y="0" width="600" height="448" fill="#ffffff"/>
+  <g id="headers">
+    <text x="190" y="27" font-family="'Liberation Sans', sans-serif" font-size="14" font-weight="bold" fill="#000000" text-anchor="middle">Symmetric</text>
+    <text x="190" y="44" font-family="'Liberation Sans', sans-serif" font-size="11.5" fill="#808080" text-anchor="middle">mirrors across the axis</text>
+    <text x="462" y="27" font-family="'Liberation Sans', sans-serif" font-size="14" font-weight="bold" fill="#000000" text-anchor="middle">Asymmetric</text>
+    <text x="462" y="44" font-family="'Liberation Sans', sans-serif" font-size="11.5" fill="#808080" text-anchor="middle">keeps the same side</text>
+    <line x1="326" y1="58" x2="326" y2="430" stroke="#e6e6e6" stroke-width="1"/>
+    <line x1="16" y1="228" x2="584" y2="228" stroke="#e6e6e6" stroke-width="1"/>
+    <text x="16" y="120" font-family="'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#000000">Internal</text>
+    <text x="16" y="137" font-family="'Liberation Sans', sans-serif" font-size="11" fill="#808080">pads, silk</text>
+    <text x="16" y="151" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080">(key-relative)</text>
+    <text x="16" y="318" font-family="'Liberation Sans', sans-serif" font-size="13" font-weight="bold" fill="#000000">External</text>
+    <text x="16" y="335" font-family="'Liberation Sans', sans-serif" font-size="11" fill="#808080">traces, vias</text>
+    <text x="16" y="349" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080">(whole PCB)</text>
+  </g>
+  <g id="cell-isxy">
+    <text x="190" y="78" font-family="'Liberation Sans', sans-serif" font-size="14" font-weight="bold" fill="#ff2626" text-anchor="middle">isxy</text>
+    <line x1="190" y1="92" x2="190" y2="176" stroke="#b5b5b5" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="92.5" y="102.75" width="58.5" height="58.5" fill="none" stroke="#000000" stroke-width="1.35" transform="rotate(15 121.75 132)"/>
+    <rect x="229" y="102.75" width="58.5" height="58.5" fill="none" stroke="#000000" stroke-width="1.35" transform="rotate(-15 258.25 132)"/>
+    <text x="121.75" y="190" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">source</text>
+    <text x="258.25" y="190" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">mirrored</text>
+    <line x1="121.75" y1="132" x2="136.19" y2="135.87" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <line x1="121.75" y1="132" x2="117.88" y2="146.44" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <circle cx="121.75" cy="132" r="2.1" fill="#ffffff" stroke="#808080" stroke-width="1.3"/>
+    <text x="141.1" y="140.68" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">x</text>
+    <text x="116.57" y="154.85" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">y</text>
+    <circle cx="143.95" cy="124.49" r="4.3" fill="#ff2626"/>
+    <line x1="258.25" y1="132" x2="272.69" y2="128.13" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <line x1="258.25" y1="132" x2="262.12" y2="146.44" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <circle cx="258.25" cy="132" r="2.1" fill="#ffffff" stroke="#808080" stroke-width="1.3"/>
+    <text x="277.6" y="130.32" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">x</text>
+    <text x="263.43" y="154.85" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">y</text>
+    <circle cx="236.05" cy="124.49" r="4.3" fill="#ff2626"/>
+  </g>
+  <g id="cell-iaxy">
+    <text x="462" y="78" font-family="'Liberation Sans', sans-serif" font-size="14" font-weight="bold" fill="#0589de" text-anchor="middle">iaxy</text>
+    <line x1="462" y1="92" x2="462" y2="176" stroke="#b5b5b5" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="364.5" y="102.75" width="58.5" height="58.5" fill="none" stroke="#000000" stroke-width="1.35" transform="rotate(15 393.75 132)"/>
+    <rect x="501" y="102.75" width="58.5" height="58.5" fill="none" stroke="#000000" stroke-width="1.35" transform="rotate(-15 530.25 132)"/>
+    <text x="393.75" y="190" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">source</text>
+    <text x="530.25" y="190" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">mirrored</text>
+    <line x1="393.75" y1="132" x2="408.19" y2="135.87" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <line x1="393.75" y1="132" x2="389.88" y2="146.44" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <circle cx="393.75" cy="132" r="2.1" fill="#ffffff" stroke="#808080" stroke-width="1.3"/>
+    <text x="413.1" y="140.68" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">x</text>
+    <text x="388.57" y="154.85" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">y</text>
+    <circle cx="415.95" cy="124.49" r="4.3" fill="#0589de"/>
+    <line x1="530.25" y1="132" x2="544.69" y2="128.13" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <line x1="530.25" y1="132" x2="534.12" y2="146.44" stroke="#808080" stroke-width="1.35" marker-end="url(#arr-gray)"/>
+    <circle cx="530.25" cy="132" r="2.1" fill="#ffffff" stroke="#808080" stroke-width="1.3"/>
+    <text x="549.6" y="130.32" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">x</text>
+    <text x="535.43" y="154.85" font-family="'Liberation Sans', sans-serif" font-size="10.5" fill="#808080" text-anchor="middle">y</text>
+    <circle cx="545.72" cy="114.4" r="4.3" fill="#0589de"/>
+  </g>
+  <g id="cell-esxy">
+    <text x="190" y="276" font-family="'Liberation Sans', sans-serif" font-size="14" font-weight="bold" fill="#ff2626" text-anchor="middle">esxy</text>
+    <line x1="190" y1="290" x2="190" y2="374" stroke="#b5b5b5" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="92.5" y="300.75" width="58.5" height="58.5" fill="none" stroke="#808080" stroke-width="1.35" transform="rotate(15 121.75 330)"/>
+    <rect x="229" y="300.75" width="58.5" height="58.5" fill="none" stroke="#808080" stroke-width="1.35" transform="rotate(-15 258.25 330)"/>
+    <line x1="190" y1="378.75" x2="208" y2="378.75" stroke="#000000" stroke-width="1.3" marker-end="url(#arr-black)"/>
+    <line x1="190" y1="378.75" x2="190" y2="396.75" stroke="#000000" stroke-width="1.3" marker-end="url(#arr-black)"/>
+    <circle cx="190" cy="378.75" r="2.0" fill="#000000"/>
+    <text x="185" y="382.25" font-family="'Liberation Sans', sans-serif" font-size="9.5" fill="#808080" text-anchor="end">[0, 0]</text>
+    <text x="212" y="382.25" font-family="'Liberation Sans', sans-serif" font-size="9.5" fill="#000000">x</text>
+    <text x="190" y="407.75" font-family="'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">y (KiCad)</text>
+    <line x1="121.75" y1="330" x2="143.95" y2="322.49" stroke="#ff2626" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="121.75" cy="330" r="2.2" fill="#ff2626"/>
+    <circle cx="143.95" cy="322.49" r="4.3" fill="#ffffff" stroke="#ff2626" stroke-width="2.4"/>
+    <line x1="258.25" y1="330" x2="236.05" y2="322.49" stroke="#ff2626" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="258.25" cy="330" r="2.2" fill="#ff2626"/>
+    <circle cx="236.05" cy="322.49" r="4.3" fill="#ffffff" stroke="#ff2626" stroke-width="2.4"/>
+  </g>
+  <g id="cell-eaxy">
+    <text x="462" y="276" font-family="'Liberation Sans', sans-serif" font-size="14" font-weight="bold" fill="#0589de" text-anchor="middle">eaxy</text>
+    <line x1="462" y1="290" x2="462" y2="374" stroke="#b5b5b5" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <rect x="364.5" y="300.75" width="58.5" height="58.5" fill="none" stroke="#808080" stroke-width="1.35" transform="rotate(15 393.75 330)"/>
+    <rect x="501" y="300.75" width="58.5" height="58.5" fill="none" stroke="#808080" stroke-width="1.35" transform="rotate(-15 530.25 330)"/>
+    <line x1="462" y1="378.75" x2="480" y2="378.75" stroke="#000000" stroke-width="1.3" marker-end="url(#arr-black)"/>
+    <line x1="462" y1="378.75" x2="462" y2="396.75" stroke="#000000" stroke-width="1.3" marker-end="url(#arr-black)"/>
+    <circle cx="462" cy="378.75" r="2.0" fill="#000000"/>
+    <text x="457" y="382.25" font-family="'Liberation Sans', sans-serif" font-size="9.5" fill="#808080" text-anchor="end">[0, 0]</text>
+    <text x="484" y="382.25" font-family="'Liberation Sans', sans-serif" font-size="9.5" fill="#000000">x</text>
+    <text x="462" y="407.75" font-family="'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">y (KiCad)</text>
+    <line x1="393.75" y1="330" x2="415.95" y2="322.49" stroke="#0589de" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="393.75" cy="330" r="2.2" fill="#0589de"/>
+    <circle cx="415.95" cy="322.49" r="4.3" fill="#ffffff" stroke="#0589de" stroke-width="2.4"/>
+    <line x1="530.25" y1="330" x2="545.72" y2="312.4" stroke="#0589de" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="530.25" cy="330" r="2.2" fill="#0589de"/>
+    <circle cx="545.72" cy="312.4" r="4.3" fill="#ffffff" stroke="#0589de" stroke-width="2.4"/>
+  </g>
+</svg>
