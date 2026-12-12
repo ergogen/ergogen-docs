@@ -1,0 +1,6 @@
+{
+  "theme.docs.versions.unreleasedVersionLabel": {"message": "These pages describe Ergogen {versionLabel}, which isn't released yet."},
+  "theme.docs.versions.unmaintainedVersionLabel": {"message": "These pages describe Ergogen {versionLabel}, an older release."},
+  "theme.docs.versions.latestVersionSuggestionLabel": {"message": "The {latestVersionLink} is {versionLabel}."},
+  "theme.docs.versions.latestVersionLinkLabel": {"message": "latest release"}
+}

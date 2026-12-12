@@ -5,7 +5,7 @@ module.exports = function emptyIndexes({baseUrl}) {
     allContentLoaded({allContent, actions}) {
       const {loadedVersions} = allContent['docusaurus-plugin-content-docs'].default;
       for (const version of loadedVersions) {
-        if (!version.docs.some(doc => !doc.unlisted && doc.tags.length > 0)) {
+        if (version.isLast && !version.docs.some(doc => !doc.unlisted && doc.tags.length > 0)) {
           actions.addRoute({
             path: version.tagsPath,
             exact: true,

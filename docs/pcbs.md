@@ -56,7 +56,7 @@ Then comes the meat of the PCB declaration: placing footprints.
 The `where`/`asym`/`adjust` keys do the exact same thing they did for [Outlines](./outlines.md#common-attributes), only now the points they produce will be used to place the footprint selected by the `what` key.
 Since `where: true` matches the mirrored points too, a single declaration fills both halves of a split board.
 
-For a list of built-in footprints available, please check the contents of [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
+For a list of built-in footprints available, please check the contents of [this folder](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/footprints) &ndash; the basename of each file here is what we can specify under the `what` key.
 As for what parameters the chosen footprint can take, please refer to the footprint file's top comment (or the `params` section within the module exports).
 
 Footprint parameters can take simple values like a ***boolean***, ***number***, or ***string***, or groups of values like an ***array*** or ***object***.
@@ -279,14 +279,14 @@ Inside the inset, the dashed lines show what will connect when we route the boar
 
 ## Footprints
 
-For anything the [built-in footprints](https://github.com/ergogen/ergogen/tree/v4.3.0/src/footprints) don't cover, we can put a `.js` footprint of our own (or someone else's) in the `footprints/` folder of a [bundle](./formats.md#bundles) and use it by name in `what`, just like a built-in one.
+For anything the [built-in footprints](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/footprints) don't cover, we can put a `.js` footprint of our own (or someone else's) in the `footprints/` folder of a [bundle](./formats.md#bundles) and use it by name in `what`, just like a built-in one.
 To write one from a KiCad footprint, see [Extending Ergogen](./extending.md#footprints).
 
 <br />
 
 ## Templates
 
-Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCad versions (found in [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/templates)).
+Besides footprints, Ergogen also provides a set of default, built-in templates for different KiCad versions (found in [this folder](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/templates)).
 `kicad5`, the default, writes the PCB file in KiCad 5's format, and `kicad8` writes it in KiCad 8's format.
 A custom template goes in the `templates/` folder of a [bundle](./formats.md#bundles), so `templates/my_template.js` is selected with `template: my_template`.
 To write one, see [Extending Ergogen](./extending.md#templates).
