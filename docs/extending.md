@@ -90,7 +90,7 @@ Boolean, string, number, array and object parameters can be used intuitively (si
 - `anchor` type parameters get points that have the expected `x`/`y`/`r` fields, plus the corresponding metadata of the point under the `meta` key.
 
 :::tip
-If you're creating a custom Ergogen footprint, your best bet is looking at how an [existing footprint](https://github.com/ergogen/ergogen/tree/v4.3.0/src/footprints) incorporates the actual KiCad footprint text and wraps it with its own minimal "infrastructure".
+If you're creating a custom Ergogen footprint, your best bet is looking at how an [existing footprint](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/footprints) incorporates the actual KiCad footprint text and wraps it with its own minimal "infrastructure".
 From there, you can just A) make the positioning parametric, B) decouple a few parameters you want the users to be able to specify in their configs, and C) swap out the occurrences of those values in the footprint text for references to the corresponding parameter values.
 :::
 
@@ -242,7 +242,7 @@ Ergogen's outlines are made of MakerJS `line`, `arc`, and `circle` paths (fillet
 - `custom`: This field holds any other parameters you set in `pcbs.<pcb_name>.params`.
 
 :::tip
-As with footprints, your best bet is looking at [existing PCB templates](https://github.com/ergogen/ergogen/tree/v4.3.0/src/templates) when creating your own.
+As with footprints, your best bet is looking at [existing PCB templates](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/templates) when creating your own.
 There you will see how a conversion from MakerJS happens, and how the final PCB is laid out (both of which you can then modify according to the new format you're targeting).
 :::
 

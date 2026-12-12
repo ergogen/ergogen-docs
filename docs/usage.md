@@ -65,7 +65,7 @@ Otherwise, the exit code says where it stopped, which comes in handy when you ca
 If you want to sneak a peek of the features being developed on the cutting edge, or would like to contribute stuff, you can clone the repo locally by:
 
 ```shell
-git clone https://github.com/ergogen/ergogen.git
+git clone https://github.com/{{engine.repository}}.git
 cd ergogen
 npm install
 ```
@@ -90,7 +90,7 @@ npm test
 For a coverage report as well, use `npm run coverage` instead.
 It prints a summary table and writes a browsable HTML report to the `coverage` folder.
 
-If you'd like to contribute a change, the [contributions](https://github.com/ergogen/ergogen#contributions) section of the README asks for three things, so the Git history stays linear and the test suite comprehensive:
+If you'd like to contribute a change, the [contributions](https://github.com/{{engine.repository}}#contributions) section of the README asks for three things, so the Git history stays linear and the test suite comprehensive:
 
 - Keep the commits a straight chain.
 - Rebase them on the current `develop`.

@@ -9,7 +9,7 @@ A `meta` block looks something like the following:
 
 ```yaml
 meta:
-  engine: 4.3.0
+  engine: {{engine.version}}
   version: v0.2
   author: Jane Doe
   url: https://example.com/my-board   # ignored by Ergogen
@@ -17,17 +17,17 @@ meta:
 
 The only fields Ergogen interprets and uses from it are:
 
-- **`engine`**: Set `engine` to the Ergogen version you wrote the config for, using [semver](https://semver.org/) in the usual `[major].[minor].[patch]` form (for example, `4.3.0`).
-  Ergogen checks for *compatibility*, not exact equality, so an `engine` value of `4.3.0` means "at least `4.3.0`, up to (and excluding) `5.0.0`".
+- **`engine`**: Set `engine` to the Ergogen version you wrote the config for, using [semver](https://semver.org/) in the usual `[major].[minor].[patch]` form (for example, `{{engine.version}}`).
+  Ergogen checks for *compatibility*, not exact equality, so an `engine` value of `{{engine.version}}` means "at least `{{engine.version}}`, up to (and excluding) `{{engine.nextMajor}}`".
 
-  Ergogen is a bit lenient with the spelling: a leading `v` is fine, as in `v4.3.0`.
-  It ignores a `-` and everything after it, so `4.3.0-beta` counts as `4.3.0`.
-  Ergogen also fills missing parts with zeros, so `"4.3"` becomes `4.3.0` and `"4"` becomes `4.0.0`.
+  Ergogen is a bit lenient with the spelling: a leading `v` is fine, as in `{{engine.release}}`.
+  It ignores a `-` and everything after it, so `{{engine.version}}-beta` counts as `{{engine.version}}`.
+  Ergogen also fills missing parts with zeros, so `"{{engine.minor}}"` becomes `{{engine.minor}}.0` and `"{{engine.major}}"` becomes `{{engine.major}}.0.0`.
 
   :::caution
   Quote the shorter forms.
-  YAML reads unquoted `engine: 4.3` and `engine: 5` as numbers, and `engine` has to be a string.
-  A full `4.3.0` is safe without quotes, because it isn't a valid number.
+  YAML reads unquoted `engine: {{engine.minor}}` and `engine: {{engine.major}}` as numbers, and `engine` has to be a string.
+  A full `{{engine.version}}` is safe without quotes, because it isn't a valid number.
   :::
 
 - **`version`**: Not to be confused with `engine`, `version` is just a piece of string metadata Ergogen embeds in the KiCad PCBs it generates.

@@ -880,7 +880,7 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 ### Library outlines
 
 Ergogen also comes with outlines of common keyboard components, which a part places by name in `what`, just like a built-in shape.
-To know which ones there are, see [this folder](https://github.com/ergogen/ergogen/tree/v4.3.0/src/outlines), where the name of each file is what goes in `what`.
+To know which ones there are, see [this folder](https://github.com/{{engine.repository}}/tree/{{engine.ref}}/src/outlines), where the name of each file is what goes in `what`.
 A part that places one takes the same options as an [`svg`](#shapes) part, apart from `paths`.
 Where a built-in footprint has the same name, the outline sits on the point the same way, so the two line up when they share a `where`.
 On a mirrored point, though, the outline flips and the footprint doesn't, so set `resist: true` to keep them lined up there.
