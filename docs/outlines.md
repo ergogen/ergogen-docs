@@ -707,21 +707,23 @@ Options include:
   If `false` (the default), the shapes are placed as-is.
   If `true`, the corresponding binding rectangles are added to each relevant side of each shape and the results union'ed.
 
-- **`asym`**: the field is a companion to the `where` filter and represents how filtering should treat mirrored points.
-  The same values are available that we've discussed in the [Mirroring](./points.md#mirroring) section &ndash; the canonical choices are `source`/`clone`/`both`.
+- **`asym`**: this companion to `where` decides how filtering treats mirrored points, using the `source`, `clone`, and `both` values (and aliases) from [Mirroring](./points.md#mirroring).
+  Unlike key-level `asym`, it only selects from existing points and defaults to `source`.
+  Condition filters test every point (original and mirrored alike), and Ergogen applies `asym` to each match, pairing `matrix_pinky_home` with `mirror_matrix_pinky_home` in either direction.
 
-  - The default `source` returns the points the filter matches, as they are.
+  - **`source`** (the default) keeps whatever `where` matched as is.
+    To select only mirrored points, use `where: meta.mirrored ~ true` (or `where: meta.mirrored ~ -true` for all non-mirrored points, including unmirrored zones).
 
-  - `clone` returns the mirror images of the points the filter matches.
-    If a filter matches both halves of a mirrored pair, only the source half gets cloned.
-    So `where: true` with `asym: clone` gives just the mirrored half.
+  - **`clone`** replaces each matched point with its mirror counterpart and drops any match that has none.
+    So `where: matrix_pinky_home` swaps to the other side, while `where: /pinky/` or `where: true` swaps each partner to the other and keeps every complete pair.
 
-  - `both` returns both the regular matches and their mirror images, so it's the one to use for a shape on both halves of a split board.
+  - **`both`** keeps every matched point and adds its mirror counterpart if one exists, without duplicates.
+    With `where: matrix_pinky_home` you get both halves of the pair once, while unpaired matches stay as they are.
 
-    :::caution
-    If the filter translates to an anchor, this check is ***strict*** &ndash; meaning that Ergogen will error out if the mirror image doesn't exist.
-    On the other hand, the mirror check is permissive for regular filters, including them if they exist and ignoring the cases where they don't.
-    :::
+  :::caution
+  A bare name like `matrix_pinky_home` is a condition filter, so missing counterparts are skipped.
+  When `where` is an explicit [anchor](./points.md#anchors) (an object like `{ref: matrix_pinky_home}` or a list containing one), `clone` and `both` are ***strict***: Ergogen stops with an error if a referenced point has no mirror counterpart.
+  :::
 
 - **`adjust`**: a relative anchor by which to adjust the position of each shape &ndash; similarly to the key-level `adjust` attribute.
   Ergogen evaluates it once per matched point, starting from that point, so a shift follows each point's rotation.
@@ -838,6 +840,8 @@ With this, let's see a list of what actual shapes we can place, what extra attri
 
     The points chain and mirror like `polygon` points, so a point without a `ref` starts from the previous one.
     If the last point doesn't land on the first, Ergogen joins the two with a straight line to close the shape.
+    A `bezier` segment also takes an optional `accuracy`, a positive, finite distance in millimeters that sets how closely Ergogen follows the curve.
+    By default it scales with the curve's length; set a smaller value for a closer fit (and slower unions).
 
 - **`hull`** wraps one outline around a group of keys, such as a whole half with its thumb cluster, without listing every corner the way a `polygon` would.
 
@@ -1231,8 +1235,8 @@ outlines:
 <summary>Asymmetry</summary>
 
 With `asym`, we choose which half of a split board gets a shape, such as a reset-button hole on one side only.
-We mirror the layout from the Tags example and place a circle on `matrix_pinky_home` in three outlines, one per `asym` value.
-`source` keeps the circle on the original half, `clone` moves it to the mirrored half, and `both` puts one on each half.
+We mirror the layout from the Tags example and set `where: matrix_pinky_home` in three outlines, one per `asym` value.
+Because `matrix_pinky_home` matches only that single original key (and not `mirror_matrix_pinky_home`), `source` keeps the circle on the original half, `clone` swaps it to the mirrored half, and `both` puts one on each half.
 
 <Tabs>
 <TabItem value="config" label="Config" default>
